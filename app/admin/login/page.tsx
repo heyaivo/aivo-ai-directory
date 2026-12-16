@@ -16,6 +16,7 @@ const ERRORS: Record<string, string> = {
   denied: 'Sign-in was cancelled on GitHub.',
   github: 'GitHub did not answer. Please try again in a minute.',
   'not-admin': 'That GitHub account is not on the admin list, so it cannot sign in here.',
+  database: 'The database could not be reached, so your account could not be checked and sign-in was stopped. Please try again in a minute.',
 };
 
 export default async function LoginPage({ searchParams }: { searchParams: Promise<{ next?: string; error?: string }> }) {

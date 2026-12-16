@@ -1,7 +1,7 @@
 import { after, NextResponse, type NextRequest } from 'next/server';
 import { hasDatabase } from '@/lib/db';
 import { exchangeCode, fetchGitHubUser, revokeToken } from '@/lib/github';
-import { authSettings, cookieOptions, createSession, OAUTH_COOKIE, readToken, safeEqual, SESSION_COOKIE, SESSION_TTL_SECONDS, type OAuthState } from '@/lib/session';
+import { authSettings, checkAdminPin, cookieOptions, createSession, OAUTH_COOKIE, readToken, safeEqual, SESSION_COOKIE, SESSION_TTL_SECONDS, type OAuthState } from '@/lib/session';
 import { siteUrl } from '@/lib/site';
 import { audit, getMeta, setMeta } from '@/lib/store';
 
@@ -47,12 +47,17 @@ export async function GET(request: NextRequest) {
   if (!settings.admins.includes(user.login)) return fail('not-admin');
 
   if (hasDatabase()) {
+    // The first sign-in ties the username to GitHub's permanent user id, so someone who later
+    // takes over a renamed username cannot get in. If that cannot be checked, nobody gets in.
     try {
-      // The first sign-in ties the username to GitHub's permanent user id, so someone who
-      // later takes over a renamed username cannot get in.
-      const ids = (await getMeta<Record<string, number>>('admin_github_ids')) ?? {};
-      if (ids[user.login] !== undefined && ids[user.login] !== user.id) return fail('not-admin');
-      if (ids[user.login] === undefined) await setMeta('admin_github_ids', { ...ids, [user.login]: user.id });
+      const pin = checkAdminPin(await getMeta<Record<string, number>>('admin_github_ids'), user);
+      if (!pin.allowed) return fail('not-admin');
+      if (pin.save) await setMeta('admin_github_ids', pin.save);
+    } catch (err) {
+      console.error('[auth] could not check the admin account', err);
+      return fail('database');
+    }
+    try {
       await audit(user.login, 'admin.sign-in');
     } catch (err) {
       console.error('[auth] could not record sign-in', err);

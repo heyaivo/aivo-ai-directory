@@ -5,6 +5,7 @@ import { test } from 'node:test';
 import { exchangeCode, fetchGitHubUser, revokeToken } from '../lib/github';
 import {
   authSettings,
+  checkAdminPin,
   createSession,
   isSameOrigin,
   pkceChallenge,
@@ -70,6 +71,18 @@ test('session: tampering, wrong key, expiry and removal from the admin list are 
   assert.equal(verifySession(undefined, s), null);
   assert.equal(verifySession('garbage', s), null);
   assert.equal(verifySession(token, { ...s, ready: false }), null, 'sign-in not configured');
+});
+
+test('account pin: the first sign-in ties the username to the GitHub account id', () => {
+  const first = checkAdminPin(null, { login: 'heyaivo', id: 42 });
+  assert.deepEqual(first, { allowed: true, save: { heyaivo: 42 } });
+  assert.deepEqual(checkAdminPin({ heyaivo: 42 }, { login: 'heyaivo', id: 42 }), { allowed: true }, 'same account, nothing to save');
+  assert.deepEqual(checkAdminPin({ heyaivo: 42 }, { login: 'heyaivo', id: 7 }), { allowed: false }, 'someone else now holds the username');
+  assert.deepEqual(
+    checkAdminPin({ heyaivo: 42 }, { login: 'second-admin', id: 9 }),
+    { allowed: true, save: { heyaivo: 42, 'second-admin': 9 } },
+    'other admins keep their pins',
+  );
 });
 
 test('tokens: one kind cannot be used as another', () => {

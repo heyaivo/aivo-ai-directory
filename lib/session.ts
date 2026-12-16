@@ -84,6 +84,21 @@ export function createSession(user: { login: string; id: number }, secret: strin
   return signToken(session, secret, 'session');
 }
 
+/**
+ * The first sign-in ties a username to GitHub's permanent account id, so someone who later takes
+ * over a renamed username cannot get in. `saved` is the stored username → id map. Returns whether
+ * this account may sign in and, on a first sign-in, the map to store.
+ */
+export function checkAdminPin(
+  saved: Record<string, number> | null,
+  user: { login: string; id: number },
+): { allowed: boolean; save?: Record<string, number> } {
+  const ids = saved ?? {};
+  const pinned = ids[user.login];
+  if (pinned === undefined) return { allowed: true, save: { ...ids, [user.login]: user.id } };
+  return { allowed: pinned === user.id };
+}
+
 /** Returns the session if the cookie is genuine, unexpired and the user is still on the admin list. */
 export function verifySession(token: string | undefined, settings: Pick<AuthSettings, 'secret' | 'admins' | 'ready'>, now = Date.now()): AdminSession | null {
   if (!settings.ready) return null;
