@@ -1,0 +1,86 @@
+import type { HfMeta, Tool, ToolLink } from '@/lib/types';
+
+/** Date every seed entry was checked. */
+export const CHECKED = '2026-12-16';
+
+export const hfUrl = (id: string) => `https://huggingface.co/${id}`;
+export const hfChatUrl = (id: string) => `https://huggingface.co/chat/models/${id}`;
+export const spaceUrl = (id: string) => `https://huggingface.co/spaces/${id}`;
+export const ghUrl = (repo: string) => `https://github.com/${repo}`;
+export const orUrl = (id: string) => `https://openrouter.ai/${id}`;
+
+export const SRC = {
+  hfApi: 'Hugging Face API',
+  hfSpaces: 'Hugging Face Spaces API (runtime status)',
+  hfChat: 'HuggingChat model list',
+  orApi: 'OpenRouter models API',
+  github: 'GitHub repository (git + licence file)',
+  docs: 'Official docs / pricing page',
+  search: 'Web search of official and press sources',
+} as const;
+
+export const SOURCES = {
+  hfInferencePricing: 'https://huggingface.co/docs/inference-providers/pricing',
+  zeroGpu: 'https://huggingface.co/docs/hub/spaces-zerogpu',
+  hfOllama: 'https://huggingface.co/docs/hub/ollama',
+  orLimits: 'https://openrouter.ai/docs/api_reference/limits',
+} as const;
+
+type SeedInput = Omit<Tool, 'verifiedAt' | 'published' | 'featured' | 'addedAt' | 'sources' | 'tags' | 'links' | 'usage' | 'limitations'> &
+  Partial<Pick<Tool, 'featured' | 'sources' | 'tags' | 'links' | 'usage' | 'limitations' | 'addedAt' | 'published'>>;
+
+export function seed(t: SeedInput): Tool {
+  return {
+    featured: false,
+    published: true,
+    addedAt: CHECKED,
+    verifiedAt: CHECKED,
+    sources: [],
+    tags: [],
+    links: [],
+    usage: [],
+    limitations: [],
+    ...t,
+  };
+}
+
+export function hfMeta(m: Omit<HfMeta, 'checkedAt'>): HfMeta {
+  return { ...m, checkedAt: CHECKED };
+}
+
+export const link = (kind: ToolLink['kind'], label: string, url: string, note?: string): ToolLink =>
+  note ? { kind, label, url, note } : { kind, label, url };
+
+/** Standard "how to run a GGUF model" steps (commands verified against the HF + llama.cpp docs). */
+export function ggufSteps(repo: string, opts: { singleFile?: boolean; sizeNote?: string } = {}): string[] {
+  const steps = [
+    opts.sizeNote ??
+      'Pick a quantized file that fits your memory — as a rule of thumb you need a bit more free RAM/VRAM than the file size.',
+  ];
+  if (opts.singleFile) {
+    steps.push('Install Ollama from ollama.com, then run:');
+    steps.push(`$ ollama run hf.co/${repo}`);
+  }
+  steps.push(`${opts.singleFile ? 'Or with' : 'With'} llama.cpp (downloads the file and starts a local chat server):`);
+  steps.push(`$ llama serve -hf ${repo}`);
+  steps.push('KoboldCpp and Jan can also open the downloaded .gguf file.');
+  return steps;
+}
+
+/** Steps for a model that is served through Hugging Face Inference Providers. */
+export function hfRouterSteps(id: string): string[] {
+  return [
+    'Create a free Hugging Face account and an access token (Settings → Access Tokens).',
+    'Call the OpenAI-compatible router (free monthly credits, then pay-as-you-go on PRO):',
+    `$ curl https://router.huggingface.co/v1/chat/completions -H "Authorization: Bearer $HF_TOKEN" -H "Content-Type: application/json" -d '{"model":"${id}","messages":[{"role":"user","content":"Hello"}]}'`,
+  ];
+}
+
+export function providerNote(providers: string[]): string {
+  return `Served by ${providers.length} Hugging Face Inference Provider${providers.length === 1 ? '' : 's'} (${providers.join(', ')}).`;
+}
+
+export const UNCENSORED_LIMITS = [
+  'Uncensored: it may answer requests that the original model refuses, and it can be confidently wrong. You are responsible for how you use it and for following local laws.',
+  'Community build — not made, reviewed or endorsed by the original model creator.',
+];
