@@ -13,7 +13,7 @@ export function ShareActions({ url, text, handle, slug }: { url: string; text: s
   const intent = `https://x.com/intent/tweet?${new URLSearchParams({ text: `${text} — via @${handle}`, url }).toString()}`;
   return (
     <div className="share">
-      <a className="btn btn-sm btn-quiet" href={intent} target="_blank" rel="noopener" onClick={() => track('share', { slug, via: 'x' })}>
+      <a className="btn btn-sm btn-quiet" href={intent} target="_blank" rel="noopener" data-share onClick={() => track('share', { slug, via: 'x' })}>
         <XIcon size={14} />
         Share on X
       </a>

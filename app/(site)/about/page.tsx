@@ -1,6 +1,7 @@
 import type { Metadata } from 'next';
 import Link from 'next/link';
 import { XIcon } from '@/components/icons';
+import { analyticsEnabled } from '@/lib/analytics-db';
 import { getCategories, getTools, siteStats } from '@/lib/data';
 import { OPENNESS_HELP, OPENNESS_LABEL, PRICING_HELP, PRICING_LABEL, SIGNUP_LABEL, formatDate } from '@/lib/format';
 import { SITE } from '@/lib/site';
@@ -139,7 +140,24 @@ export default async function AboutPage() {
       <section className="prose" aria-labelledby="privacy">
         <h2 id="privacy">Privacy</h2>
         <ul>
-          <li>No advertising, and no third-party trackers.</li>
+          <li>No advertising, no cookies and no third-party trackers.</li>
+          {analyticsEnabled() ? (
+            <>
+              <li>
+                We count visits ourselves, to learn which pages and tools are useful. For each visit we record the page you open, which tool
+                links you click, the site you came from, your country and whether you use a phone, tablet or computer.
+              </li>
+              <li>
+                To count each person once a day, your IP address and browser are scrambled together with a secret code that changes every
+                day. Only the scrambled result is kept, for that day and the next. After that it is deleted together with the code (the next
+                time the site counts a visit), so nobody, including us, can work out who visited or link your visits across days. IP
+                addresses are never stored, and only daily totals are kept.
+              </li>
+              <li>If your browser sends “Do Not Track” or Global Privacy Control, nothing is counted.</li>
+            </>
+          ) : (
+            <li>No visitor statistics are collected.</li>
+          )}
           <li>
             The only thing stored on your device is the follow-screen status (in your browser’s local storage). It never leaves your device.
           </li>

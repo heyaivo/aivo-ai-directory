@@ -2,6 +2,8 @@ import type { Metadata } from 'next';
 import Link from 'next/link';
 import { Plus } from 'lucide-react';
 import { DatabaseError, NoDatabase, Notice } from '@/components/admin/Notice';
+import { addDays } from '@/lib/analytics-core';
+import { analyticsEnabled, readStats, statsToday } from '@/lib/analytics-db';
 import { daysSince, describeAction, timeAgo } from '@/lib/admin-format';
 import type { LinkReport } from '@/lib/admin-types';
 import { requireAdminPage } from '@/lib/auth';
@@ -61,6 +63,8 @@ export default async function AdminHome() {
         <Stat label="Editor’s picks" value={published.filter((t) => t.featured).length} note="Featured on the home page" href="/admin/tools?show=featured" />
         <Stat label="Categories shown" value={visibleCats.length} note={`${cats.length} in total`} href="/admin/categories" />
       </div>
+
+      <Traffic />
 
       <section className="admin-section" aria-labelledby="attention">
         <h2 id="attention">Needs attention</h2>
@@ -174,6 +178,50 @@ export default async function AdminHome() {
   );
 }
 
+/** Today's and this week's real visits, or a pointer to set statistics up. Never invents numbers. */
+async function Traffic() {
+  if (!analyticsEnabled()) {
+    return (
+      <section className="admin-section" aria-labelledby="traffic">
+        <h2 id="traffic">Visitors</h2>
+        <Notice>
+          <p>
+            Visitor statistics are not set up yet. <Link href="/admin/analytics">See how to turn them on</Link>
+          </p>
+        </Notice>
+      </section>
+    );
+  }
+  const today = statsToday();
+  let week;
+  try {
+    week = await readStats(addDays(today, -6), today, 1);
+  } catch {
+    return (
+      <section className="admin-section" aria-labelledby="traffic">
+        <h2 id="traffic">Visitors</h2>
+        <Notice tone="warn">
+          <p>
+            The statistics database could not be reached just now. <Link href="/admin/analytics">Open analytics</Link>
+          </p>
+        </Notice>
+      </section>
+    );
+  }
+  const t = week.daily.find((d) => d.day === today) ?? { pv: 0, uv: 0, visit: 0 };
+  return (
+    <section className="admin-section" aria-labelledby="traffic">
+      <h2 id="traffic">Visitors</h2>
+      <div className="stat-grid">
+        <Stat label="Visitors today" value={t.uv} note={`${t.pv.toLocaleString('en')} page views`} href="/admin/analytics?range=today" />
+        <Stat label="Visitors, 7 days" value={week.totals.uv} note="Each person once per day" href="/admin/analytics?range=7d" />
+        <Stat label="Page views, 7 days" value={week.totals.pv} note={`${week.totals.visit.toLocaleString('en')} visits`} href="/admin/analytics?range=7d" />
+        <Stat label="Tool link clicks, 7 days" value={week.totals.toolOut} note="Clicks to tools’ own sites" href="/admin/analytics?range=7d" />
+      </div>
+    </section>
+  );
+}
+
 function Head({ login }: { login: string }) {
   return (
     <div className="admin-head">
@@ -192,7 +240,7 @@ function Stat({ label, value, note, href }: { label: string; value: number; note
   return (
     <Link className="stat" href={href}>
       <span className="stat-label">{label}</span>
-      <span className="stat-value">{value}</span>
+      <span className="stat-value">{value.toLocaleString('en')}</span>
       <span className="stat-note">{note}</span>
     </Link>
   );
