@@ -1,4 +1,4 @@
-import Link from 'next/link';
+import Link from '@/components/SiteLink';
 import { ArrowRight, BadgeCheck, FileText, GitBranch, Search, Tag } from 'lucide-react';
 import { CategoryGrid } from '@/components/CategoryGrid';
 import { HashRedirect } from '@/components/HashRedirect';

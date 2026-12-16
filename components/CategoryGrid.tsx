@@ -1,7 +1,8 @@
-import Link from 'next/link';
+import Link from '@/components/SiteLink';
 import { ArrowRight } from 'lucide-react';
 import type { CategoryWithCount } from '@/lib/types';
 import { CategoryIcon } from './icons';
+import { LinkPending } from './LinkPending';
 
 export function CategoryGrid({ categories }: { categories: CategoryWithCount[] }) {
   return (
@@ -20,6 +21,7 @@ export function CategoryGrid({ categories }: { categories: CategoryWithCount[] }
               {c.count}
               <ArrowRight size={15} aria-hidden="true" />
             </span>
+            <LinkPending />
           </Link>
         </li>
       ))}

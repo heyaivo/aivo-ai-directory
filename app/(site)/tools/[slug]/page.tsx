@@ -1,5 +1,5 @@
 import type { Metadata } from 'next';
-import Link from 'next/link';
+import Link from '@/components/SiteLink';
 import { notFound } from 'next/navigation';
 import { ArrowUpRight, Heart, Download, Info } from 'lucide-react';
 import { Badge, OpennessBadge, PricingBadge, SignupBadge } from '@/components/Badges';

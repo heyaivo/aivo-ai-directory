@@ -1,7 +1,8 @@
 'use client';
 
-import Link from 'next/link';
+import Link from '@/components/SiteLink';
 import { usePathname } from 'next/navigation';
+import { LinkPending } from './LinkPending';
 
 const LINKS = [
   { href: '/library', label: 'Library', match: (p: string) => p.startsWith('/library') || p.startsWith('/tools') },
@@ -16,6 +17,7 @@ export function NavLinks() {
       {LINKS.map((l) => (
         <Link key={l.href} href={l.href} className="nav-link" aria-current={l.match(pathname) ? 'page' : undefined}>
           {l.label}
+          <LinkPending />
         </Link>
       ))}
     </nav>
