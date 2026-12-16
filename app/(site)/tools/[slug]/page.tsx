@@ -7,8 +7,8 @@ import { CopyButton } from '@/components/CopyButton';
 import { CategoryIcon } from '@/components/icons';
 import { ShareActions } from '@/components/ShareActions';
 import { ToolCard } from '@/components/ToolCard';
-import { CATEGORY_BY_ID } from '@/lib/categories';
-import { getTool, getTools, relatedTools, toCard } from '@/lib/data';
+import { cardMaker } from '@/lib/cards';
+import { getCategories, getTool, getTools, relatedTools } from '@/lib/data';
 import {
   KIND_LABEL,
   OPENNESS_HELP,
@@ -71,10 +71,11 @@ function PrimaryAction({ tool }: { tool: Tool }) {
 
 export default async function ToolPage({ params }: { params: Promise<{ slug: string }> }) {
   const { slug } = await params;
-  const [tool, all] = await Promise.all([getTool(slug), getTools()]);
+  const [tool, all, cats] = await Promise.all([getTool(slug), getTools(), getCategories()]);
   if (!tool) notFound();
 
-  const cat = CATEGORY_BY_ID[tool.category];
+  const cat = cats.find((c) => c.id === tool.category);
+  const toCard = cardMaker(cats);
   const access = tool.kind === 'model' ? modelAccess(tool) : null;
   const steps = usageSteps(tool.usage);
   const related = relatedTools(tool, all, 4);

@@ -1,9 +1,5 @@
 import type { Metadata, Viewport } from 'next';
 import { Geist, Geist_Mono, Instrument_Serif } from 'next/font/google';
-import { SiteFooter } from '@/components/SiteFooter';
-import { SiteHeader } from '@/components/SiteHeader';
-import { UnlockGate } from '@/components/UnlockGate';
-import { getCategories, getTools, siteStats } from '@/lib/data';
 import { SITE, siteUrl } from '@/lib/site';
 import './globals.css';
 
@@ -50,22 +46,10 @@ export const viewport: Viewport = {
   initialScale: 1,
 };
 
-export default async function RootLayout({ children }: { children: React.ReactNode }) {
-  const [tools, cats] = await Promise.all([getTools(), getCategories()]);
-  const stats = siteStats(tools, cats);
+export default function RootLayout({ children }: { children: React.ReactNode }) {
   return (
     <html lang="en" className={`${sans.variable} ${mono.variable} ${serif.variable}`}>
-      <body>
-        <a href="#main" className="skip-link">
-          Skip to content
-        </a>
-        <SiteHeader />
-        <main id="main" tabIndex={-1}>
-          {children}
-        </main>
-        <SiteFooter lastVerified={stats.lastVerified} />
-        <UnlockGate handle={SITE.xHandle} xUrl={SITE.xUrl} delayMs={SITE.gateDelayMs} toolCount={stats.tools} />
-      </body>
+      <body>{children}</body>
     </html>
   );
 }

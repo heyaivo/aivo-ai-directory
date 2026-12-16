@@ -1,6 +1,7 @@
 import type { Category, CategoryId } from './types';
 
-export const CATEGORIES: Category[] = [
+/** The 12 categories the site starts with. Once a database is connected, admins edit them there. */
+export const DEFAULT_CATEGORIES: Category[] = [
   {
     id: 'uncensored-models',
     name: 'Uncensored AI Models',
@@ -113,11 +114,5 @@ export const CATEGORIES: Category[] = [
   },
 ];
 
-export const CATEGORY_BY_ID: Record<CategoryId, Category> = Object.fromEntries(CATEGORIES.map((c) => [c.id, c])) as Record<
-  CategoryId,
-  Category
->;
-
-export function isCategoryId(value: string): value is CategoryId {
-  return value in CATEGORY_BY_ID;
-}
+/** Category ids: lowercase letters, digits and single dashes, e.g. "free-apis". */
+export const CATEGORY_ID_RE = /^[a-z0-9]+(?:-[a-z0-9]+)*$/;

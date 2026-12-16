@@ -3,8 +3,8 @@ import Link from 'next/link';
 import { notFound } from 'next/navigation';
 import { CategoryIcon } from '@/components/icons';
 import { ToolBrowser } from '@/components/ToolBrowser';
-import { getCategories, getCategory, getTools, toCard } from '@/lib/data';
-import type { CategoryId } from '@/lib/types';
+import { cardMaker } from '@/lib/cards';
+import { getCategories, getCategory, getTools } from '@/lib/data';
 
 export const revalidate = 3600;
 
@@ -48,7 +48,7 @@ export default async function CategoryPage({ params }: { params: Promise<{ slug:
           <p className="lede">{cat.description}</p>
         </div>
       </header>
-      <ToolBrowser tools={inCat.map(toCard)} categories={[]} lockedCategory={cat.id as CategoryId} />
+      <ToolBrowser tools={inCat.map(cardMaker(cats))} categories={[]} lockedCategory={cat.id} />
       {others.length ? (
         <aside className="other-cats" aria-label="Other categories">
           <h2 className="h3">Other categories</h2>

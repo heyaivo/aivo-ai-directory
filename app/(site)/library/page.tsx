@@ -1,6 +1,7 @@
 import type { Metadata } from 'next';
 import { ToolBrowser } from '@/components/ToolBrowser';
-import { getCategories, getTools, toCard } from '@/lib/data';
+import { cardMaker } from '@/lib/cards';
+import { getCategories, getTools } from '@/lib/data';
 
 export const revalidate = 3600;
 
@@ -24,7 +25,7 @@ export default async function LibraryPage() {
         </p>
       </header>
       <ToolBrowser
-        tools={tools.map(toCard)}
+        tools={tools.map(cardMaker(cats))}
         categories={cats.map((c) => ({ id: c.id, name: c.name, short: c.short, icon: c.icon, count: c.count }))}
       />
     </div>

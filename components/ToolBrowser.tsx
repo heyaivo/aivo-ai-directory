@@ -2,8 +2,7 @@
 
 import { RotateCcw, Search, SlidersHorizontal, X } from 'lucide-react';
 import { useCallback, useEffect, useMemo, useRef, useState } from 'react';
-import { CATEGORY_BY_ID } from '@/lib/categories';
-import type { ToolCardData } from '@/lib/data';
+import type { ToolCardData } from '@/lib/cards';
 import { KIND_LABEL } from '@/lib/format';
 import type { CategoryId, ToolKind } from '@/lib/types';
 import { CategoryIcon } from './icons';
@@ -66,7 +65,7 @@ const norm = (s: string) =>
     .replace(/[̀-ͯ]/g, '')
     .replace(/[-_/·,()“”"’']/g, ' ');
 
-function readFilters(search: string, lockedCategory?: CategoryId): Filters {
+function readFilters(search: string, categoryIds: readonly string[], lockedCategory?: CategoryId): Filters {
   const p = new URLSearchParams(search);
   const pick = <T extends string>(key: string, allowed: readonly T[], fallback: T): T => {
     const v = p.get(key) as T | null;
@@ -75,7 +74,7 @@ function readFilters(search: string, lockedCategory?: CategoryId): Filters {
   const cat = p.get('cat');
   return {
     q: (p.get('q') ?? '').slice(0, 80),
-    cat: lockedCategory ?? (cat && cat in CATEGORY_BY_ID ? (cat as CategoryId) : 'all'),
+    cat: lockedCategory ?? (cat && categoryIds.includes(cat) ? cat : 'all'),
     price: pick<Price>('price', ['any', 'free', 'free-option', 'paid'], 'any'),
     type: pick<ToolKind | 'any'>('type', ['any', 'model', 'web-app', 'api', 'software'], 'any'),
     noSignup: p.get('nosignup') === '1',
@@ -105,7 +104,7 @@ function score(t: ToolCardData, tokens: string[]): number {
   if (!tokens.length) return 1;
   const name = norm(t.name);
   const hay = norm(
-    [t.name, t.creator, t.summary, t.tags.join(' '), CATEGORY_BY_ID[t.category]?.name ?? '', t.modelType ?? '', KIND_LABEL[t.kind]].join(
+    [t.name, t.creator, t.summary, t.tags.join(' '), t.categoryName, t.modelType ?? '', KIND_LABEL[t.kind]].join(
       ' ',
     ),
   );
@@ -131,14 +130,16 @@ export function ToolBrowser({
   const ready = useRef(false);
   const searchRef = useRef<HTMLInputElement>(null);
 
+  const categoryIds = useMemo(() => categories.map((c) => c.id).join(' '), [categories]);
+
   // Read filters from the address bar once, after the static page has loaded.
   useEffect(() => {
-    const initial = readFilters(window.location.search, lockedCategory);
+    const initial = readFilters(window.location.search, categoryIds.split(' '), lockedCategory);
     setF(initial);
     if (initial.price !== 'any' || initial.type !== 'any' || initial.noSignup || initial.open || initial.api || initial.demo)
       setShowFilters(true);
     ready.current = true;
-  }, [lockedCategory]);
+  }, [lockedCategory, categoryIds]);
 
   // Keep the address bar in sync so filtered views can be shared.
   useEffect(() => {

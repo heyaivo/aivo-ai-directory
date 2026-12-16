@@ -1,7 +1,24 @@
 import Link from 'next/link';
 import { Search } from 'lucide-react';
+import { SiteFooter } from '@/components/SiteFooter';
+import { SiteHeader } from '@/components/SiteHeader';
+import { getCategories, getTools, siteStats } from '@/lib/data';
 
-export default function NotFound() {
+/** Shown for any address that doesn't exist. It sits outside the (site) layout, so it adds the header and footer itself. */
+export default async function NotFound() {
+  const [tools, cats] = await Promise.all([getTools(), getCategories()]);
+  return (
+    <>
+      <SiteHeader />
+      <main id="main" tabIndex={-1}>
+        <NotFoundBody />
+      </main>
+      <SiteFooter lastVerified={siteStats(tools, cats).lastVerified} />
+    </>
+  );
+}
+
+function NotFoundBody() {
   return (
     <div className="container page state-page">
       <p className="eyebrow">404</p>

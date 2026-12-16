@@ -1,7 +1,6 @@
 import Link from 'next/link';
 import { ArrowUpRight, Heart } from 'lucide-react';
-import { CATEGORY_BY_ID } from '@/lib/categories';
-import type { ToolCardData } from '@/lib/data';
+import type { ToolCardData } from '@/lib/cards';
 import { formatCount, KIND_LABEL } from '@/lib/format';
 import type { LinkKind } from '@/lib/types';
 import { Badge, OpennessBadge, PricingBadge, SignupBadge } from './Badges';
@@ -20,7 +19,6 @@ const ACTION_VERB: Record<LinkKind, string> = {
 };
 
 export function ToolCard({ tool, showCategory = true }: { tool: ToolCardData; showCategory?: boolean }) {
-  const cat = CATEGORY_BY_ID[tool.category];
   const isModel = tool.kind === 'model';
   return (
     <article className="card tool-card" data-slug={tool.slug}>
@@ -30,11 +28,11 @@ export function ToolCard({ tool, showCategory = true }: { tool: ToolCardData; sh
             // eslint-disable-next-line @next/next/no-img-element -- admin uploads are served pre-sized from /media
             <img src={tool.thumbnailUrl} alt="" width={40} height={40} loading="lazy" decoding="async" />
           ) : (
-            <CategoryIcon icon={cat?.icon ?? ''} size={18} />
+            <CategoryIcon icon={tool.categoryIcon} size={18} />
           )}
         </span>
         <div className="tool-card-meta">
-          {showCategory && cat ? <span className="eyebrow">{cat.short}</span> : null}
+          {showCategory ? <span className="eyebrow">{tool.categoryShort}</span> : null}
           <span className="eyebrow eyebrow-dim">{tool.modelType ? tool.modelType.split('·')[0].trim() : KIND_LABEL[tool.kind]}</span>
         </div>
         {tool.featured ? (

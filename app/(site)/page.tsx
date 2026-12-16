@@ -4,7 +4,8 @@ import { CategoryGrid } from '@/components/CategoryGrid';
 import { HashRedirect } from '@/components/HashRedirect';
 import { XIcon } from '@/components/icons';
 import { ToolCard } from '@/components/ToolCard';
-import { getCategories, getTools, newestReleases, siteStats, toCard } from '@/lib/data';
+import { cardMaker } from '@/lib/cards';
+import { getCategories, getTools, newestReleases, siteStats } from '@/lib/data';
 import { formatDate } from '@/lib/format';
 import { SITE, absoluteUrl } from '@/lib/site';
 
@@ -16,6 +17,7 @@ export const metadata = {
 
 export default async function HomePage() {
   const [tools, cats] = await Promise.all([getTools(), getCategories()]);
+  const toCard = cardMaker(cats);
   const stats = siteStats(tools, cats);
   const featured = cats
     .map((c) => tools.find((t) => t.category === c.id && t.featured))

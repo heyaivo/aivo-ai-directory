@@ -1,9 +1,10 @@
 /**
  * The data model for every entry in the directory.
- * Seed data (data/tools.ts), the database and the admin form all use this shape.
+ * Seed data (data/*.ts), the database and the admin form all use this shape.
  */
 
-export const CATEGORY_IDS = [
+/** The categories the site starts with. Admins can rename, reorder, hide or add categories later. */
+export const DEFAULT_CATEGORY_IDS = [
   'uncensored-models',
   'open-source-models',
   'chat-platforms',
@@ -18,7 +19,8 @@ export const CATEGORY_IDS = [
   'creator-tools',
 ] as const;
 
-export type CategoryId = (typeof CATEGORY_IDS)[number];
+/** A category's URL id, e.g. "free-apis". Lowercase letters, digits and dashes. */
+export type CategoryId = string;
 
 /** What kind of thing the entry is. */
 export type ToolKind = 'model' | 'web-app' | 'api' | 'software';
