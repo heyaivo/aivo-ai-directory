@@ -6,8 +6,8 @@ window.SITE = {
   handle: 'heyaivo',            // your X username, without @
   displayName: 'heyaivo',       // name shown on the follow card
   avatar: 'avatar.jpg',         // put your profile photo next to index.html with this name
-  url: '',                      // after deploying, your site address, e.g. 'https://heyaivo.vercel.app'
-                                // then every model gets a clean link: https://heyaivo.vercel.app/dolphin-3-8b
+  url: 'https://aivo-ai-directory.vercel.app', // your site address (used for share links)
+                                // every model gets a clean link: https://aivo-ai-directory.vercel.app/dolphin-3-8b
   checked: '2026-12-16',        // the day you last checked the links (YYYY-MM-DD)
   gate: true,                   // true = "follow on X to unlock" popup, false = no popup
   gateDelay: 2,                 // seconds before the popup appears
