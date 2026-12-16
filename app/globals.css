@@ -562,6 +562,7 @@ button {
 }
 
 .nav-link {
+  position: relative;
   padding: 8px 10px;
   border-radius: 9px;
   color: var(--text-2);
@@ -1113,6 +1114,49 @@ button {
   inset: 0;
   z-index: 1;
   border-radius: inherit;
+}
+
+/* A thin moving line on a tapped card or menu item while its page loads (links do not prefetch). */
+.link-pending {
+  display: none;
+}
+
+.link-pending[data-pending] {
+  display: block;
+  position: absolute;
+  z-index: 2;
+  top: -1px;
+  left: var(--r-md);
+  right: var(--r-md);
+  height: 2px;
+  pointer-events: none;
+  background: linear-gradient(90deg, transparent, var(--accent), transparent) no-repeat;
+  background-size: 40% 100%;
+  animation: link-pending 0.9s linear infinite;
+}
+
+.nav-link .link-pending[data-pending] {
+  top: auto;
+  bottom: 2px;
+  left: 10px;
+  right: 10px;
+}
+
+@keyframes link-pending {
+  from {
+    background-position: -70% 0;
+  }
+  to {
+    background-position: 170% 0;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .link-pending[data-pending] {
+    animation: none;
+    background: var(--accent);
+    opacity: 0.7;
+  }
 }
 
 .tool-card-creator {

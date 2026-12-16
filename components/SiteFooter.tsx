@@ -1,4 +1,4 @@
-import Link from 'next/link';
+import Link from '@/components/SiteLink';
 import { formatDate } from '@/lib/format';
 import { SITE } from '@/lib/site';
 import { XIcon } from './icons';

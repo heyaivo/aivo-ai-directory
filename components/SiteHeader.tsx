@@ -1,4 +1,4 @@
-import Link from 'next/link';
+import Link from '@/components/SiteLink';
 import { SITE } from '@/lib/site';
 import { XIcon } from './icons';
 import { NavLinks } from './NavLinks';

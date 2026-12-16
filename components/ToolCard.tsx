@@ -1,10 +1,11 @@
-import Link from 'next/link';
+import Link from '@/components/SiteLink';
 import { ArrowUpRight, Heart } from 'lucide-react';
 import type { ToolCardData } from '@/lib/cards';
 import { formatCount, KIND_LABEL } from '@/lib/format';
 import type { LinkKind } from '@/lib/types';
 import { Badge, OpennessBadge, PricingBadge, SignupBadge } from './Badges';
 import { CategoryIcon } from './icons';
+import { LinkPending } from './LinkPending';
 
 const ACTION_VERB: Record<LinkKind, string> = {
   demo: 'Try it',
@@ -45,6 +46,7 @@ export function ToolCard({ tool, showCategory = true }: { tool: ToolCardData; sh
       <h3 className="tool-card-title">
         <Link href={`/tools/${tool.slug}`} className="stretched">
           {tool.name}
+          <LinkPending />
         </Link>
       </h3>
       <p className="tool-card-creator">{tool.creator}</p>

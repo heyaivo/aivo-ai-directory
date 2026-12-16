@@ -1,6 +1,6 @@
 'use client';
 
-import Link from 'next/link';
+import Link from '@/components/SiteLink';
 import { useEffect } from 'react';
 
 /** `retry` loads the page again from the server (a plain reset would only re-render the same failed result). */
