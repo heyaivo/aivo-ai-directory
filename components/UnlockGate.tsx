@@ -3,6 +3,7 @@
 import Link from '@/components/SiteLink';
 import { usePathname } from 'next/navigation';
 import { useCallback, useEffect, useRef, useState } from 'react';
+import { SITE } from '@/lib/site';
 import { track } from '@/lib/track';
 import { hasTappedFollow, isUnlocked, manualVerifier, recordAway, recordFollowTap, saveUnlock } from '@/lib/unlock';
 import { XIcon } from './icons';
@@ -38,6 +39,11 @@ export function UnlockGate({ handle, xUrl, delayMs, toolCount }: { handle: strin
   useEffect(() => {
     setPhase(isUnlocked() ? 'unlocked' : 'locked');
   }, []);
+
+  // Fetch the profile picture early, so it is already there when the follow screen opens.
+  useEffect(() => {
+    if (phase === 'locked') new Image().src = SITE.avatarLarge;
+  }, [phase]);
 
   // Show the follow screen a moment after a directory page opens.
   useEffect(() => {
@@ -145,8 +151,12 @@ export function UnlockGate({ handle, xUrl, delayMs, toolCount }: { handle: strin
         aria-describedby="gate-desc"
         onCancel={(e) => e.preventDefault()}
       >
-        <div className="gate-mark" aria-hidden="true">
-          <XIcon size={22} />
+        <div className="gate-avatar" aria-hidden="true">
+          {/* eslint-disable-next-line @next/next/no-img-element -- a 7 KB pre-sized file, loaded only when the screen opens */}
+          <img src={SITE.avatarLarge} width={76} height={76} alt="" loading="lazy" />
+          <span className="gate-avatar-x">
+            <XIcon size={12} />
+          </span>
         </div>
         <p className="gate-handle">{at}</p>
         <p className="eyebrow gate-eyebrow">
