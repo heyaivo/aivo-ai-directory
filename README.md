@@ -16,6 +16,8 @@ Live site: https://aivo-ai-directory.vercel.app · X: [@heyAivo](https://x.com/h
 | `app/api/track/` | Receives the site's own visit beacons for the statistics (optional) |
 | `app/media/[id]` | Thumbnails uploaded in the admin, served from the database |
 | `components/` | UI: tool cards, the filterable library, the follow gate; `components/admin/` for the dashboard |
+| `app/**/opengraph-image.tsx`, `lib/og.tsx` | Share images for X and other sites: one for the site, one per tool and per category, showing only facts the page shows |
+| `assets/fonts/` | Geist and Instrument Serif for the share images and icons (SIL Open Font License; licences alongside) |
 | `data/` | Seed tool list. Each entry records its sources, its check date and how it was checked |
 | `lib/` | Types, validation, the data layer, the database store, sign-in, the Hugging Face importer, the link checker |
 | `proxy.ts` | Blocks every `/admin` route without a valid admin session (pages and actions check again on their own) |

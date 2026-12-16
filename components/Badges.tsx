@@ -1,7 +1,7 @@
 import { OPENNESS_HELP, OPENNESS_LABEL, PRICING_HELP, PRICING_LABEL, SIGNUP_LABEL } from '@/lib/format';
 import type { Openness, Pricing, Signup } from '@/lib/types';
 
-type Tone = 'ok' | 'soft' | 'muted' | 'info' | 'warn' | 'accent';
+export type Tone = 'ok' | 'soft' | 'muted' | 'info' | 'warn' | 'accent';
 
 export function Badge({ tone = 'muted', children, title }: { tone?: Tone; children: React.ReactNode; title?: string }) {
   return (
@@ -11,7 +11,7 @@ export function Badge({ tone = 'muted', children, title }: { tone?: Tone; childr
   );
 }
 
-const PRICING_TONE: Record<Pricing, Tone> = {
+export const PRICING_TONE: Record<Pricing, Tone> = {
   free: 'ok',
   freemium: 'soft',
   credits: 'soft',
@@ -33,8 +33,11 @@ export function SignupBadge({ signup }: { signup: Signup }) {
   return <Badge tone="ok">{SIGNUP_LABEL[signup]}</Badge>;
 }
 
+/** Openness values that get a badge; proprietary and unknown are not shown as one. */
+export const BADGED_OPENNESS: readonly Openness[] = ['open-source', 'open-weights', 'source-available'];
+
 export function OpennessBadge({ openness }: { openness: Openness }) {
-  if (openness !== 'open-source' && openness !== 'open-weights' && openness !== 'source-available') return null;
+  if (!BADGED_OPENNESS.includes(openness)) return null;
   return (
     <Badge tone="soft" title={OPENNESS_HELP[openness]}>
       {OPENNESS_LABEL[openness]}

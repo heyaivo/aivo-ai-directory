@@ -22,7 +22,7 @@ import {
   hostOf,
   modelAccess,
 } from '@/lib/format';
-import { SITE, absoluteUrl } from '@/lib/site';
+import { SITE, absoluteUrl, socialMeta } from '@/lib/site';
 import type { Tool } from '@/lib/types';
 
 export const revalidate = 3600;
@@ -41,8 +41,7 @@ export async function generateMetadata({ params }: { params: Promise<{ slug: str
     title,
     description: tool.summary,
     alternates: { canonical: `/tools/${tool.slug}` },
-    openGraph: { type: 'article', title: `${tool.name} · aivo`, description: tool.summary, url: `/tools/${tool.slug}` },
-    twitter: { title: `${tool.name} · aivo`, description: tool.summary },
+    ...socialMeta({ title: `${tool.name} · aivo`, description: tool.summary, path: `/tools/${tool.slug}`, type: 'article', ownImage: true }),
   };
 }
 

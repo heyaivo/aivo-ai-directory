@@ -5,6 +5,7 @@ import { CategoryIcon } from '@/components/icons';
 import { ToolBrowser } from '@/components/ToolBrowser';
 import { cardMaker } from '@/lib/cards';
 import { getCategories, getCategory, getTools } from '@/lib/data';
+import { socialMeta } from '@/lib/site';
 
 export const revalidate = 3600;
 
@@ -21,7 +22,7 @@ export async function generateMetadata({ params }: { params: Promise<{ slug: str
     title: `${cat.name} — ${cat.count} verified tools`,
     description: cat.description,
     alternates: { canonical: `/category/${cat.id}` },
-    openGraph: { title: `${cat.name} · aivo`, description: cat.description, url: `/category/${cat.id}` },
+    ...socialMeta({ title: `${cat.name} · aivo`, description: cat.description, path: `/category/${cat.id}`, ownImage: true }),
   };
 }
 

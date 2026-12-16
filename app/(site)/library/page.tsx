@@ -2,14 +2,18 @@ import type { Metadata } from 'next';
 import { ToolBrowser } from '@/components/ToolBrowser';
 import { cardMaker } from '@/lib/cards';
 import { getCategories, getTools } from '@/lib/data';
+import { socialMeta } from '@/lib/site';
 
 export const revalidate = 3600;
 
+const description =
+  'Search and filter every verified AI model, app and API: free or paid, no sign-up, open source, online demo or API. Direct links and honest pricing.';
+
 export const metadata: Metadata = {
   title: 'The library — every verified AI tool',
-  description:
-    'Search and filter every verified AI model, app and API: free or paid, no sign-up, open source, online demo or API. Direct links and honest pricing.',
+  description,
   alternates: { canonical: '/library' },
+  ...socialMeta({ title: 'The library · aivo', description, path: '/library' }),
 };
 
 export default async function LibraryPage() {

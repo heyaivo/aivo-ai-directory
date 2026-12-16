@@ -13,6 +13,13 @@ const securityHeaders = [
 const nextConfig: NextConfig = {
   poweredByHeader: false,
   reactStrictMode: true,
+  // Share images read their fonts from assets/fonts when they are regenerated. Tracing finds them on
+  // its own today; this keeps them shipped if that ever changes. (Image routes get a hash suffix,
+  // e.g. /tools/[slug]/opengraph-image-1xyhzj/[__metadata_id__], hence the trailing wildcards.)
+  outputFileTracingIncludes: {
+    '/**/opengraph-image*': ['./assets/fonts/*.ttf'],
+    '/**/opengraph-image*/**': ['./assets/fonts/*.ttf'],
+  },
   async redirects() {
     return Object.entries(LEGACY_REDIRECTS).map(([from, to]) => ({
       source: `/${from}`,

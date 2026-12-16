@@ -4,15 +4,18 @@ import { XIcon } from '@/components/icons';
 import { analyticsEnabled } from '@/lib/analytics-db';
 import { getCategories, getTools, siteStats } from '@/lib/data';
 import { OPENNESS_HELP, OPENNESS_LABEL, PRICING_HELP, PRICING_LABEL, SIGNUP_LABEL, formatDate } from '@/lib/format';
-import { SITE } from '@/lib/site';
+import { SITE, socialMeta } from '@/lib/site';
 import type { Openness, Pricing } from '@/lib/types';
 
 export const revalidate = 3600;
 
+const description = 'How aivo verifies every AI tool, what the labels mean, how the follow screen works and what we do (and don’t) collect.';
+
 export const metadata: Metadata = {
   title: 'About, method and privacy',
-  description: 'How aivo verifies every AI tool, what the labels mean, how the follow screen works and what we do (and don’t) collect.',
+  description,
   alternates: { canonical: '/about' },
+  ...socialMeta({ title: 'About aivo · method and privacy', description, path: '/about' }),
 };
 
 const PRICES: Pricing[] = ['free', 'freemium', 'credits', 'usage', 'paid', 'unknown'];

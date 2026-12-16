@@ -105,3 +105,15 @@ export function hostOf(url: string): string {
     return url;
   }
 }
+
+/** Shortens text to at most `max` characters, at a word boundary where possible, ending with an ellipsis. */
+export function clip(text: string, max: number): string {
+  const t = text.replace(/\s+/g, ' ').trim();
+  if (t.length <= max) return t;
+  let cut = t.slice(0, max - 1);
+  if (t[max - 1] !== ' ') {
+    const space = cut.lastIndexOf(' ');
+    if (space > max * 0.6) cut = cut.slice(0, space);
+  }
+  return `${cut.replace(/[\s,.;:–—-]+$/, '')}…`;
+}

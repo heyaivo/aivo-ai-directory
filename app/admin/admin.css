@@ -1128,3 +1128,13 @@ a.stat:hover {
   margin-top: 24px;
   max-width: 70ch;
 }
+
+/* Loading placeholders */
+.admin-skeleton-title {
+  height: 40px;
+}
+
+.admin-skeleton-tile {
+  height: 96px;
+  border-radius: var(--r-md);
+}

@@ -1,6 +1,6 @@
 import type { Metadata, Viewport } from 'next';
 import { Geist, Geist_Mono, Instrument_Serif } from 'next/font/google';
-import { SITE, siteUrl } from '@/lib/site';
+import { SITE, siteUrl, socialMeta } from '@/lib/site';
 import './globals.css';
 
 const sans = Geist({ subsets: ['latin'], variable: '--font-sans', display: 'swap' });
@@ -28,14 +28,7 @@ export const metadata: Metadata = {
     'AI image generator',
     'AI video generator',
   ],
-  openGraph: { type: 'website', siteName: 'aivo', title: SITE.title, description: SITE.description, locale: 'en_US' },
-  twitter: {
-    card: 'summary_large_image',
-    site: `@${SITE.xHandle}`,
-    creator: `@${SITE.xHandle}`,
-    title: SITE.title,
-    description: SITE.description,
-  },
+  ...socialMeta({ title: SITE.title, description: SITE.description, ownImage: true }),
   formatDetection: { telephone: false },
 };
 

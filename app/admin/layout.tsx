@@ -17,6 +17,11 @@ export default async function AdminLayout({ children }: { children: React.ReactN
   return (
     <div className="admin">
       {admin ? (
+        <a href="#main" className="skip-link">
+          Skip to content
+        </a>
+      ) : null}
+      {admin ? (
         <header className="admin-top">
           <div className="container">
             <div className="admin-bar">
