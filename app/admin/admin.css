@@ -2,6 +2,23 @@
    Built for a phone first: one column, big tap targets, a sticky save bar.
    Uses the same tokens as the public site (globals.css). */
 
+/* The admin always uses the dark theme (data-theme="dark" on .admin), whatever a visitor picks on
+   the public site, with its own button and badge shapes. */
+html:has(.admin) {
+  background: #0b0b0d;
+  color-scheme: dark;
+}
+
+.admin[data-theme='dark'] {
+  --r-card: var(--r-md);
+  --r-badge: 7px;
+  --btn-primary-bg: var(--accent);
+  --btn-primary-fg: var(--accent-ink);
+  --btn-primary-hover: var(--accent-2);
+  background: var(--bg);
+  color: var(--text);
+}
+
 .admin {
   display: flex;
   flex-direction: column;

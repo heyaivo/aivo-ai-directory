@@ -13,6 +13,16 @@ export function SiteFooter({ lastVerified }: { lastVerified: string }) {
             <span className="wordmark-dot" aria-hidden="true" />
           </Link>
           <p className="muted">{SITE.tagline} Every entry is checked by hand against official sources.</p>
+          <a className="curator" href={SITE.xUrl} target="_blank" rel="noopener" data-follow>
+            {/* eslint-disable-next-line @next/next/no-img-element -- a 2 KB pre-sized file */}
+            <img className="avatar" src={SITE.avatar} width={40} height={40} alt="" loading="lazy" />
+            <span className="curator-text">
+              <span className="curator-label">Curated by</span>
+              <span className="curator-handle">
+                @{SITE.xHandle} <XIcon size={12} />
+              </span>
+            </span>
+          </a>
           {lastVerified ? <p className="eyebrow">Last full check · {formatDate(lastVerified)}</p> : null}
         </div>
         <nav className="footer-links" aria-label="Footer">
@@ -20,9 +30,6 @@ export function SiteFooter({ lastVerified }: { lastVerified: string }) {
           <Link href="/categories">Categories</Link>
           <Link href="/about">How we verify</Link>
           <Link href="/about#privacy">Privacy</Link>
-          <a href={SITE.xUrl} target="_blank" rel="noopener" data-follow>
-            <XIcon size={13} /> @{SITE.xHandle}
-          </a>
         </nav>
       </div>
       <div className="container footer-legal">

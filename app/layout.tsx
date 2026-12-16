@@ -1,6 +1,7 @@
 import type { Metadata, Viewport } from 'next';
 import { Geist, Geist_Mono, Instrument_Serif } from 'next/font/google';
 import { SITE, siteUrl, socialMeta } from '@/lib/site';
+import { THEME_SCRIPT } from '@/lib/theme';
 import './globals.css';
 
 const sans = Geist({ subsets: ['latin'], variable: '--font-sans', display: 'swap' });
@@ -32,16 +33,21 @@ export const metadata: Metadata = {
   formatDetection: { telephone: false },
 };
 
+// The browser-bar colour (theme-color) is not set here: THEME_SCRIPT adds that tag (see lib/theme.ts).
 export const viewport: Viewport = {
-  themeColor: '#0b0b0d',
-  colorScheme: 'dark',
+  // The page draws both themes itself; saying so also stops browsers from auto-darkening it.
+  colorScheme: 'light dark',
   width: 'device-width',
   initialScale: 1,
 };
 
 export default function RootLayout({ children }: { children: React.ReactNode }) {
   return (
-    <html lang="en" className={`${sans.variable} ${mono.variable} ${serif.variable}`}>
+    // data-theme is set before paint by THEME_SCRIPT, so the server HTML and the page can differ there.
+    <html lang="en" className={`${sans.variable} ${mono.variable} ${serif.variable}`} suppressHydrationWarning>
+      <head>
+        <script dangerouslySetInnerHTML={{ __html: THEME_SCRIPT }} />
+      </head>
       <body>{children}</body>
     </html>
   );

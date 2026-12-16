@@ -1,4 +1,4 @@
-import type { Metadata } from 'next';
+import type { Metadata, Viewport } from 'next';
 import Link from 'next/link';
 import { ExternalLink, LogOut } from 'lucide-react';
 import { AdminNav } from '@/components/admin/AdminNav';
@@ -6,6 +6,10 @@ import { getAdmin } from '@/lib/auth';
 import './admin.css';
 
 export const dynamic = 'force-dynamic';
+
+// The admin area always uses the dark theme, whatever the visitor picked on the public site
+// (the browser-bar colour for it is set by THEME_SCRIPT in the root layout).
+export const viewport: Viewport = { colorScheme: 'dark' };
 
 export const metadata: Metadata = {
   title: { default: 'Admin', template: '%s · aivo admin' },
@@ -15,7 +19,7 @@ export const metadata: Metadata = {
 export default async function AdminLayout({ children }: { children: React.ReactNode }) {
   const admin = await getAdmin();
   return (
-    <div className="admin">
+    <div className="admin" data-theme="dark">
       {admin ? (
         <a href="#main" className="skip-link">
           Skip to content

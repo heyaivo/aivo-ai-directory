@@ -54,7 +54,7 @@ export default async function HomePage() {
       <section className="hero">
         <div className="container hero-inner">
           <div className="hero-copy">
-            <p className="eyebrow">
+            <p className="eyebrow eyebrow-pill">
               <span className="dot-ok" aria-hidden="true" /> {stats.tools} tools · checked {formatDate(stats.lastVerified)}
             </p>
             <h1 className="display">
