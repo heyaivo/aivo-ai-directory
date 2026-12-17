@@ -17,6 +17,7 @@ export const DEFAULT_CATEGORY_IDS = [
   'productivity',
   'research',
   'creator-tools',
+  'directories',
 ] as const;
 
 /** A category's URL id, e.g. "free-apis". Lowercase letters, digits and dashes. */

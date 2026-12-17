@@ -1,6 +1,6 @@
 import type { Category, CategoryId } from './types';
 
-/** The 12 categories the site starts with. Once a database is connected, admins edit them there. */
+/** The 13 categories the site starts with. Once a database is connected, admins edit them there. */
 export const DEFAULT_CATEGORIES: Category[] = [
   {
     id: 'uncensored-models',
@@ -110,6 +110,16 @@ export const DEFAULT_CATEGORIES: Category[] = [
     description: 'Voice, music and design tools for creators — hosted apps and open models.',
     icon: 'AudioLines',
     order: 12,
+    visible: true,
+  },
+  {
+    id: 'directories',
+    name: 'AI Directories & Lists',
+    short: 'Directories',
+    description:
+      'Places to find even more AI tools: big AI directories, trending pages and curated lists on Hugging Face and GitHub.',
+    icon: 'Globe',
+    order: 13,
     visible: true,
   },
 ];

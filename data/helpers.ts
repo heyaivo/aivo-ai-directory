@@ -44,6 +44,28 @@ export function seed(t: SeedInput): Tool {
   };
 }
 
+/** Date the entries added from the 17 December 2026 list were checked. */
+export const CHECKED_2 = '2026-12-17';
+
+/** seed() for entries added and checked on CHECKED_2 (also stamps their Hugging Face and status checks). */
+export function seed2(t: SeedInput): Tool {
+  const tool = seed({ ...t, addedAt: CHECKED_2 });
+  return {
+    ...tool,
+    verifiedAt: CHECKED_2,
+    ...(tool.hf ? { hf: { ...tool.hf, checkedAt: CHECKED_2 } } : {}),
+    ...(tool.status ? { status: { ...tool.status, checkedAt: CHECKED_2 } } : {}),
+  };
+}
+
+/** Limitation for sites we could only check through third-party listings. */
+export const THIRD_PARTY_ONLY =
+  'We could not open this site ourselves; these details come from third-party listings. Check it before paying or sharing personal data.';
+
+/** Limitation for chat sites and apps that market themselves as uncensored. */
+export const UNCENSORED_WARNING =
+  'Uncensored: it may answer requests other assistants refuse, and it can be confidently wrong. You are responsible for how you use it and for following local laws.';
+
 export function hfMeta(m: Omit<HfMeta, 'checkedAt'>): HfMeta {
   return { ...m, checkedAt: CHECKED };
 }
