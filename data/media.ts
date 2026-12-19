@@ -1,5 +1,5 @@
 import type { CategoryId, Tool } from '@/lib/types';
-import { CHECKED, CHECKED_2, SOURCES, SRC, ghUrl, hfMeta, hfUrl, link, seed, seed2, spaceUrl } from './helpers';
+import { CHECKED, CHECKED_2, SOURCES, SRC, ghUrl, hfMeta, hfUrl, link, seed, seed2, seed3, spaceUrl } from './helpers';
 
 const ZERO_GPU =
   'The demo runs free on Hugging Face ZeroGPU with a small daily GPU-time quota — signing in with a free Hugging Face account gives you more.';
@@ -1224,6 +1224,49 @@ export const VIDEO: Tool[] = [
     status: repoOk,
     verifiedVia: [SRC.github],
     sources: [ghUrl('lllyasviel/FramePack')],
+  }),
+  // ── Added 19 December 2026 ──
+  seed3({
+    slug: 'pamelys',
+    name: 'Pamelys',
+    creator: 'VLT GROUP LLC',
+    category: 'video-generation',
+    tags: ['hosted', 'short-form video', 'ads', 'video editing', 'mcp'],
+    kind: 'web-app',
+    summary: 'Remakes a viral short video for your product, app or brand, then edits it for you. Pay as you go; a card is needed.',
+    description:
+      'Pamelys is a web app for short-form video ads and posts. Paste a TikTok, Instagram or YouTube link, upload a video or pick one from its library (it says 30,000+ formats), add a photo of your product or app, and its Studio remakes the original’s shots, style and pacing for you. Montage edits videos automatically, with silences cut, word-by-word captions and an on-screen hook. It offers 20+ image, video and voice models, including Kling, Seedance, Wan and Veo, and an MCP connector so Claude, ChatGPT or Gemini can run Studio and Montage for you. It is published by VLT GROUP LLC, a US company.',
+    primary: link('website', 'Open pamelys.com', 'https://pamelys.com'),
+    links: [link('pricing', 'Pricing', 'https://pamelys.com/tarifs'), link('docs', 'MCP connector', 'https://pamelys.com/mcp')],
+    pricing: 'usage',
+    pricingNote:
+      'Pay as you go: you add a card, and a $10 top-up is charged when you launch your first creation. Examples: $0.06 an image (Nano Banana 3), $0.45 a 5-second video (Muse Video 2.0).',
+    signup: 'required',
+    signupNote: 'You need an account, and you add a payment card before your first creation.',
+    openness: 'proprietary',
+    api: 'unknown',
+    apiNote: 'Its site offers an MCP connector for AI assistants; we found no public API docs.',
+    usage: [
+      'Create an account on pamelys.com and add a card.',
+      'Paste a TikTok, Instagram or YouTube link, upload a video, or pick a format from the library.',
+      'Add a photo of your product or app, check the estimated cost shown, then launch.',
+      'The finished video appears in your dashboard.',
+    ],
+    limitations: [
+      'Its pages disagree on price: the pricing page says pay as you go with no subscription, but its AI models page still lists $99 and $139 monthly plans. Check the cost in the app before paying.',
+      'When your balance drops below $5 it tops up $10 automatically; you can change the threshold and amount in your account.',
+      'Refunds: subscriptions are non-refundable except in exceptional cases, and you must ask within 24 hours of your first purchase (per its refund policy).',
+      'It pays affiliates 50% of what each customer pays, so posts promoting it may be paid referrals.',
+    ],
+    verifiedVia: [SRC.docs],
+    sources: [
+      'https://pamelys.com/tarifs',
+      'https://pamelys.com/modeles',
+      'https://pamelys.com/cgv',
+      'https://pamelys.com/annulation',
+      'https://pamelys.com/affiliation',
+      'https://pamelys.com/mentions-legales',
+    ],
   }),
 ];
 

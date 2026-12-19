@@ -47,15 +47,28 @@ export function seed(t: SeedInput): Tool {
 /** Date the entries added from the 17 December 2026 list were checked. */
 export const CHECKED_2 = '2026-12-17';
 
-/** seed() for entries added and checked on CHECKED_2 (also stamps their Hugging Face and status checks). */
-export function seed2(t: SeedInput): Tool {
-  const tool = seed({ ...t, addedAt: CHECKED_2 });
+/** Date the entries added on 19 December 2026 were checked. */
+export const CHECKED_3 = '2026-12-19';
+
+/** seed() for entries added and checked on `date` (also stamps their Hugging Face and status checks). */
+function seedOn(date: string, t: SeedInput): Tool {
+  const tool = seed({ ...t, addedAt: date });
   return {
     ...tool,
-    verifiedAt: CHECKED_2,
-    ...(tool.hf ? { hf: { ...tool.hf, checkedAt: CHECKED_2 } } : {}),
-    ...(tool.status ? { status: { ...tool.status, checkedAt: CHECKED_2 } } : {}),
+    verifiedAt: date,
+    ...(tool.hf ? { hf: { ...tool.hf, checkedAt: date } } : {}),
+    ...(tool.status ? { status: { ...tool.status, checkedAt: date } } : {}),
   };
+}
+
+/** seed() for entries added and checked on CHECKED_2. */
+export function seed2(t: SeedInput): Tool {
+  return seedOn(CHECKED_2, t);
+}
+
+/** seed() for entries added and checked on CHECKED_3. */
+export function seed3(t: SeedInput): Tool {
+  return seedOn(CHECKED_3, t);
 }
 
 /** Limitation for sites we could only check through third-party listings. */
