@@ -2,7 +2,7 @@
 
 A directory of AI models, apps and APIs, where each entry has been checked against its official source. It runs on Next.js (App Router) and deploys to Vercel.
 
-Live site: https://aivo-ai-directory.vercel.app · X: [@heyAivo](https://x.com/heyAivo)
+Live site: https://heyaivo.vercel.app (the first address, https://aivo-ai-directory.vercel.app, redirects there) · X: [@heyAivo](https://x.com/heyAivo)
 
 **Setting it up from a phone:** see [docs/SETUP.md](docs/SETUP.md) (Bengali, no coding needed).
 
@@ -48,7 +48,7 @@ See [.env.example](.env.example). None are needed for the public site: without a
 | `GITHUB_CLIENT_ID`, `GITHUB_CLIENT_SECRET` | Admin sign-in | From a GitHub OAuth App; callback `https://<site>/api/auth/callback` |
 | `ADMIN_GITHUB_LOGIN` | Admin sign-in | Comma-separated GitHub usernames allowed in |
 | `SESSION_SECRET` | Optional | 32+ random characters; otherwise derived from the client secret |
-| `NEXT_PUBLIC_SITE_URL` | Optional | Only for a custom domain; Vercel's production URL is used otherwise |
+| `NEXT_PUBLIC_SITE_URL` | Optional | Only for a custom domain. On Vercel the site otherwise uses `SITE.url` in `lib/site.ts` (https://heyaivo.vercel.app) |
 | `ANALYTICS_DATABASE_URL` | Visitor statistics (optional) | A second Postgres database. With Neon on Vercel, connect a second database with the Custom Prefix `ANALYTICS`. Leave it out to collect nothing |
 | `STATS_TIME_ZONE` | Optional | IANA time zone for daily statistics, e.g. `Asia/Dhaka`. Default `UTC` |
 

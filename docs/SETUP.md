@@ -86,9 +86,9 @@ Vercel এই ব্রাঞ্চের একটা টেস্ট ভার
    | ঘর | কী লিখবেন |
    | --- | --- |
    | **Application name** | `aivo admin` |
-   | **Homepage URL** | `https://aivo-ai-directory.vercel.app` |
+   | **Homepage URL** | `https://heyaivo.vercel.app` |
    | **Application description** | ফাঁকা রাখুন |
-   | **Authorization callback URL** | `https://aivo-ai-directory.vercel.app/api/auth/callback` |
+   | **Authorization callback URL** | `https://heyaivo.vercel.app/api/auth/callback` |
 
    - **Enable Device Flow**: টিক দেবেন না।
    - **Expire user access tokens** দেখালে যেমন আছে তেমনই রাখুন। সাইট দুইভাবেই কাজ করে।
@@ -134,7 +134,7 @@ Vercel এই ব্রাঞ্চের একটা টেস্ট ভার
 
 ## ধাপ ৫: প্রথমবার অ্যাডমিনে ঢোকা
 
-1. খুলুন: `https://aivo-ai-directory.vercel.app/admin`
+1. খুলুন: `https://heyaivo.vercel.app/admin`
 2. **Sign in with GitHub** চাপুন।
 3. GitHub জিজ্ঞেস করবে "aivo admin"-কে অনুমতি দেবেন কিনা। **Authorize** চাপুন।
    - এই অ্যাপ শুধু আপনার পাবলিক প্রোফাইল দেখার অনুমতি চায়। কিছু বদলানোর, বা প্রাইভেট রিপো/ইমেইল দেখার অনুমতি চায় না।
@@ -144,7 +144,7 @@ Vercel এই ব্রাঞ্চের একটা টেস্ট ভার
 লগইন ৭ দিন থাকে, তারপর আবার **Sign in with GitHub** চাপতে হবে।
 
 **টিপ:** অ্যাডমিন প্যানেল অ্যাপের মতো ফোনের হোম স্ক্রিনে রাখতে পারেন। Chrome-এ
-`https://aivo-ai-directory.vercel.app/admin` খুলে উপরের ডানদিকের **⋮** মেনু থেকে **Add to Home screen** চাপুন,
+`https://heyaivo.vercel.app/admin` খুলে উপরের ডানদিকের **⋮** মেনু থেকে **Add to Home screen** চাপুন,
 তারপর স্ক্রিনের নির্দেশ মেনে যোগ করুন। আইকনে চাপলে সরাসরি অ্যাডমিন খুলবে।
 
 ---
@@ -225,15 +225,15 @@ Vercel এই ব্রাঞ্চের একটা টেস্ট ভার
 **X-এ শেয়ার করা:** সাইটের বা কোনো টুলের লিংক X-এ পোস্ট করলে X সাধারণত সাথে একটা ছবি-কার্ড দেখায়।
 ছবিটা সাইট নিজেই বানায়, আলাদা করে বানাতে হয় না। টুলের লিংক হলে ছবিতে টুলের নাম, দামের লেবেল আর কবে চেক করা হয়েছে লেখা থাকে।
 
-**ছোট লিংক:** প্রতিটা টুলের একটা ছোট লিংক আছে, যেমন `aivo-ai-directory.vercel.app/zword` বা `aivo-ai-directory.vercel.app/claudeultra`।
+**ছোট লিংক:** প্রতিটা টুলের একটা ছোট লিংক আছে, যেমন `heyaivo.vercel.app/zword` বা `heyaivo.vercel.app/claudeultra`।
 খুললে সোজা টুলের পেজে যায়। টুল পেজের **Copy link** ও **Share on X**, আর অ্যাডমিনের **Share kit** এই ছোট লিংকই দেয়।
 `/#zword` ধরনের লিংকও কাজ করে।
 
 - লম্বা নামের টুলের ছোট নাম লেখা থাকে `lib/short-aliases.ts` ফাইলে। একবার পোস্ট করা ছোট নাম কখনো বদলাবেন না, অন্য টুলেও দেবেন না, নইলে পুরনো পোস্টের লিংক ভুল জায়গায় যাবে।
 - অ্যাডমিন থেকে যোগ করা নতুন টুলের লিংক পুরোটাই থাকে (`/tools/...`)। ছোট নাম চাইলে কোডে যোগ করতে হয়।
-- লিংক আরো ছোট করতে চাইলে সাইটের ঠিকানাটাই ছোট করতে হবে, কারণ লম্বা অংশটা হলো `aivo-ai-directory.vercel.app`।
-  Vercel-এ প্রজেক্ট → **Settings** → **Domains**-এ ছোট একটা ঠিকানা যোগ করা যায় (খালি থাকলে `কিছু-একটা.vercel.app`, অথবা কেনা ডোমেইন)।
-  তারপর ধাপ ২-এর শেষের নিয়মমতো GitHub অ্যাপের দুটো URL আর `NEXT_PUBLIC_SITE_URL` নতুন ঠিকানায় বদলে দিন।
+- সাইটের মূল ঠিকানা `heyaivo.vercel.app`। প্রথম ঠিকানা `aivo-ai-directory.vercel.app` খুললে নতুন ঠিকানায় চলে যায়, তাই আগে শেয়ার করা লিংকও কাজ করে।
+  Vercel-এ প্রজেক্ট → **Settings** → **Domains** থেকে দুটোর কোনোটাই মুছবেন না।
+- পরে নিজের কেনা ডোমেইনে গেলে: সেটা **Domains**-এ যোগ করুন, তারপর ধাপ ২-এর শেষের নিয়মমতো GitHub অ্যাপের দুটো URL আর `NEXT_PUBLIC_SITE_URL` নতুন ঠিকানায় বদলে দিন।
 
 ---
 
@@ -256,7 +256,7 @@ Vercel এই ব্রাঞ্চের একটা টেস্ট ভার
 | --- | --- |
 | **Sign-in is not set up yet** আর নিচে কিছু নাম | ঐ নামের সেটিংগুলো Vercel-এ নেই। ধাপ ৩ আবার দেখুন, তারপর ধাপ ৪ (নতুন deploy) |
 | **That GitHub account is not on the admin list** | `ADMIN_GITHUB_LOGIN`-এ যে username আছে, আপনি অন্য অ্যাকাউন্ট দিয়ে ঢুকছেন। বানান মিলিয়ে দেখুন, তারপর নতুন deploy |
-| GitHub-এ **redirect_uri** নিয়ে এরর | ধাপ ২-এর **Authorization callback URL** হুবহু `https://aivo-ai-directory.vercel.app/api/auth/callback` কিনা দেখুন |
+| GitHub-এ **redirect_uri** নিয়ে এরর | ধাপ ২-এর **Authorization callback URL** হুবহু `https://heyaivo.vercel.app/api/auth/callback` কিনা দেখুন |
 | **That sign-in link expired** | লগইন ১০ মিনিটের মধ্যে শেষ করতে হয়। আবার **Sign in with GitHub** চাপুন |
 | **GitHub did not answer** | এক মিনিট পরে আবার চেষ্টা করুন। বারবার হলে **Client secret** ভুল বসানো হতে পারে: ধাপ ২-এর মতো নতুন secret বানিয়ে Vercel-এ `GITHUB_CLIENT_SECRET` বদলে দিন, তারপর নতুন deploy |
 | লগইনের সময় **…your account could not be checked and sign-in was stopped** | ডাটাবেস সাড়া দেয়নি, তাই আপনার অ্যাকাউন্ট যাচাই করা যায়নি। নিরাপত্তার জন্য তখন কাউকেই ঢুকতে দেওয়া হয় না। এক মিনিট পরে আবার চেষ্টা করুন |

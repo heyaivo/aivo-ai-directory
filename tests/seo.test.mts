@@ -2,7 +2,7 @@
 import assert from 'node:assert/strict';
 import { test } from 'node:test';
 import { clip } from '../lib/format';
-import { SHARE_IMAGE, socialMeta } from '../lib/site';
+import { SHARE_IMAGE, SITE, siteUrl, socialMeta } from '../lib/site';
 
 test('clip leaves short text alone and tidies spaces', () => {
   assert.equal(clip('Short text', 20), 'Short text');
@@ -44,4 +44,26 @@ test('pages without their own image get the site-wide one; pages with one keep t
   const own = socialMeta({ title: 'A', description: 'B', type: 'article', ownImage: true }).openGraph as Record<string, unknown>;
   assert.equal('images' in own, false, 'an explicit images field would override the page’s own image file');
   assert.equal(own.type, 'article');
+});
+
+test('the site address: the setting wins, then the main address on Vercel, then localhost', () => {
+  const saved = { site: process.env.NEXT_PUBLIC_SITE_URL, vercel: process.env.VERCEL };
+  const set = (name: 'NEXT_PUBLIC_SITE_URL' | 'VERCEL', value: string | undefined) => {
+    if (value === undefined) delete process.env[name];
+    else process.env[name] = value;
+  };
+  try {
+    set('NEXT_PUBLIC_SITE_URL', undefined);
+    set('VERCEL', '1');
+    assert.equal(SITE.url, 'https://heyaivo.vercel.app');
+    assert.equal(siteUrl(), 'https://heyaivo.vercel.app');
+    set('NEXT_PUBLIC_SITE_URL', 'https://example.com/');
+    assert.equal(siteUrl(), 'https://example.com');
+    set('NEXT_PUBLIC_SITE_URL', undefined);
+    set('VERCEL', undefined);
+    assert.equal(siteUrl(), 'http://localhost:3000');
+  } finally {
+    set('NEXT_PUBLIC_SITE_URL', saved.site);
+    set('VERCEL', saved.vercel);
+  }
 });

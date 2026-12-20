@@ -6,6 +6,8 @@ export const SITE = {
   tagline: 'Find the AI tool that actually works.',
   description:
     'A hand-verified directory of AI models, apps and APIs: uncensored and open models, free APIs, image and video generators. Direct links, honest pricing labels and how to use each one.',
+  /** The site's main address. Share links, page addresses for search engines and share images use it. */
+  url: 'https://heyaivo.vercel.app',
   xHandle: 'heyAivo',
   xUrl: 'https://x.com/heyAivo',
   /** The X profile picture, in two sizes (public/). */
@@ -20,8 +22,9 @@ export const SITE = {
 export function siteUrl(): string {
   const explicit = process.env.NEXT_PUBLIC_SITE_URL;
   if (explicit) return explicit.replace(/\/$/, '');
-  const vercel = process.env.VERCEL_PROJECT_PRODUCTION_URL;
-  if (vercel) return `https://${vercel}`.replace(/\/$/, '');
+  // On Vercel (the live site and its previews) every link points to the main address. The first
+  // address, aivo-ai-directory.vercel.app, redirects there (set in Vercel), so links shared before keep working.
+  if (process.env.VERCEL) return SITE.url;
   return 'http://localhost:3000';
 }
 
