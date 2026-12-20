@@ -1,5 +1,5 @@
 import type { Tool } from '@/lib/types';
-import { CHECKED, CHECKED_2, SOURCES, SRC, THIRD_PARTY_ONLY, UNCENSORED_WARNING, ghUrl, link, orUrl, seed, seed2 } from './helpers';
+import { CHECKED, CHECKED_2, SOURCES, SRC, THIRD_PARTY_ONLY, UNCENSORED_WARNING, ghUrl, link, orUrl, seed, seed2, seed4 } from './helpers';
 
 /** Status for open-source projects whose repository we reached with git on the check date. */
 const repoOk = { state: 'ok' as const, note: 'Repository reachable', checkedAt: CHECKED };
@@ -2380,6 +2380,49 @@ export const DEV: Tool[] = [
     status: repoOk,
     verifiedVia: [SRC.github],
     sources: [ghUrl('OpenInterpreter/open-interpreter')],
+  }),
+  // ── Added 20 December 2026 ──
+  seed4({
+    slug: 'zword',
+    name: 'Zword',
+    creator: 'sai2fast',
+    category: 'developer-tools',
+    tags: ['reverse engineering', 'decompiler', 'mcp', 'cli', 'rust', 'open source'],
+    kind: 'software',
+    summary: 'Open-source reverse-engineering engine for AI agents: decompiles whole binaries to readable C in seconds. CLI and MCP server.',
+    description:
+      'Zword reads executables, libraries, firmware and app packages, finds their functions and decompiles machine code to typed C pseudocode. It ships as a command-line tool (zword) and an MCP server (zword-mcp), so agents such as Claude Code, Cursor or OpenCode can ask what a function does, who calls it and which code uses a string, with each answer tied to the original bytes. It reads ELF, PE and Mach-O files, Apple firmware, Android and iOS app packages, .NET, Java and WebAssembly, and some console formats. Its README reports decompiling eight real binaries in 56 seconds, against 39 minutes for Ghidra; these are the project’s own benchmarks. Written in Rust, free and open source (Apache-2.0).',
+    primary: link('repo', 'Open on GitHub', ghUrl('sai2fast/zword')),
+    links: [
+      link('download', 'Downloads (GitHub releases)', `${ghUrl('sai2fast/zword')}/releases`),
+      link('docs', 'Install guide', `${ghUrl('sai2fast/zword')}/blob/main/docs/install.md`),
+      link('docs', 'Agent quickstart', `${ghUrl('sai2fast/zword')}/blob/main/docs/quickstart-agents.md`),
+    ],
+    pricing: 'free',
+    pricingNote: 'Free and open source.',
+    signup: 'none',
+    openness: 'open-source',
+    license: 'Apache-2.0',
+    api: 'no',
+    apiNote: 'No hosted API: it runs on your computer as a CLI and a local MCP server.',
+    usage: [
+      'Download the archive for your system (Linux, Windows or macOS) from GitHub releases, extract it and put the folder on your PATH. On Windows you can also use the community-maintained Scoop package:',
+      '$ scoop install zword',
+      'Connect it to the AI tools on your computer (Claude Code, Claude Desktop, Cursor, Pi, OpenCode, Antigravity):',
+      '$ zword-mcp setup',
+      'Then ask your agent, for example: “What does the function that calls CreateFileW in app.exe do?” Or decompile from the terminal:',
+      '$ zword decompile ./app parse_header --text',
+    ],
+    limitations: [
+      'Speed and accuracy figures are the project’s own benchmarks, not independent tests; its README corrected some scores on 14 December 2026.',
+      'An early 0.2.x release: commands and stored analyses can change between versions.',
+      'The Windows desktop preview is unsigned, so SmartScreen warns; on macOS and Linux the desktop app must be built from source.',
+      'The repository names no official website. Download only from github.com/sai2fast/zword: copies of the repository exist under other GitHub accounts.',
+      'Only reverse engineer software you have the right to analyse; licences and local laws can forbid it.',
+    ],
+    status: repoOk,
+    verifiedVia: [SRC.github],
+    sources: [ghUrl('sai2fast/zword')],
   }),
 ];
 
