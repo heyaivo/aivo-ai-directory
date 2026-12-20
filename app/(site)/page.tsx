@@ -7,6 +7,7 @@ import { ToolCard } from '@/components/ToolCard';
 import { cardMaker } from '@/lib/cards';
 import { getCategories, getTools, newestReleases, siteStats } from '@/lib/data';
 import { formatDate } from '@/lib/format';
+import { aliasesFor } from '@/lib/shortlinks';
 import { SITE, absoluteUrl } from '@/lib/site';
 
 export const revalidate = 3600;
@@ -18,6 +19,7 @@ export const metadata = {
 export default async function HomePage() {
   const [tools, cats] = await Promise.all([getTools(), getCategories()]);
   const toCard = cardMaker(cats);
+  const slugs = tools.map((t) => t.slug);
   const stats = siteStats(tools, cats);
   const featured = cats
     .map((c) => tools.find((t) => t.category === c.id && t.featured))
@@ -48,7 +50,7 @@ export default async function HomePage() {
 
   return (
     <>
-      <HashRedirect slugs={tools.map((t) => t.slug)} />
+      <HashRedirect slugs={slugs} aliases={aliasesFor(slugs)} />
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd).replace(/</g, '\\u003c') }} />
 
       <section className="hero">

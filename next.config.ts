@@ -1,5 +1,6 @@
 import type { NextConfig } from 'next';
 import { LEGACY_REDIRECTS } from './lib/legacy';
+import { SHORT_REDIRECTS } from './lib/shortlinks';
 
 const securityHeaders = [
   { key: 'X-Content-Type-Options', value: 'nosniff' },
@@ -21,11 +22,10 @@ const nextConfig: NextConfig = {
     '/**/opengraph-image*/**': ['./assets/fonts/*.ttf'],
   },
   async redirects() {
-    return Object.entries(LEGACY_REDIRECTS).map(([from, to]) => ({
-      source: `/${from}`,
-      destination: to,
-      permanent: true,
-    }));
+    // Old links from the first version of the site, then the short links (/zword, /claudeultra).
+    // lib/shortlinks.ts never makes a short link out of an old link or an existing page.
+    const legacy = Object.entries(LEGACY_REDIRECTS).map(([from, to]) => ({ source: `/${from}`, destination: to }));
+    return [...legacy, ...SHORT_REDIRECTS].map((r) => ({ ...r, permanent: true }));
   },
   async headers() {
     return [

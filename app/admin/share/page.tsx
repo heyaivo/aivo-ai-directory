@@ -3,6 +3,7 @@ import { Notice } from '@/components/admin/Notice';
 import { ShareKit } from '@/components/admin/ShareKit';
 import { requireAdminPage } from '@/lib/auth';
 import { getCategories, getTools } from '@/lib/data';
+import { shortPath } from '@/lib/shortlinks';
 import { SITE, siteUrl } from '@/lib/site';
 
 export const metadata: Metadata = { title: 'Share kit' };
@@ -18,7 +19,7 @@ export default async function SharePage() {
     name: t.name,
     category: t.category,
     categoryName: names.get(t.category) ?? t.category,
-    url: `${base}/tools/${t.slug}`,
+    url: `${base}${shortPath(t.slug)}`,
     featured: t.featured,
   }));
   return (
@@ -26,7 +27,7 @@ export default async function SharePage() {
       <div className="admin-head">
         <div>
           <h1>Share kit</h1>
-          <p>Every tool has its own page link. Tick the ones for your next post on X and copy the text, or open it straight in X.</p>
+          <p>Every tool has its own short link (like /zword), which opens its page. Tick the ones for your next post on X and copy the text, or open it straight in X.</p>
         </div>
       </div>
       {base.startsWith('http://localhost') ? (

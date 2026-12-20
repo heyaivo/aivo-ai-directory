@@ -22,9 +22,10 @@ Live site: https://aivo-ai-directory.vercel.app · X: [@heyAivo](https://x.com/h
 | `assets/fonts/` | Geist and Instrument Serif for the share images and icons (SIL Open Font License; licences alongside) |
 | `data/` | Seed tool list. Each entry records its sources, its check date and how it was checked |
 | `lib/` | Types, validation, the data layer, the database store, sign-in, the Hugging Face importer, the link checker |
+| `lib/short-aliases.ts`, `lib/shortlinks.ts` | Short links such as `/zword` and `/claudeultra`: every built-in tool's slug works, long slugs get a shorter alias. Never change or reuse an alias once it has been posted |
 | `proxy.ts` | Blocks every `/admin` route without a valid admin session (pages and actions check again on their own) |
 | `scripts/check-data.mts` | Data checks for the seed: validation, duplicates, redirects |
-| `tests/` | Unit tests (sign-in, sessions, validation, Hugging Face id rules, statistics) |
+| `tests/` | Unit tests (sign-in, sessions, validation, Hugging Face id rules, statistics, short links) |
 
 ## Commands
 

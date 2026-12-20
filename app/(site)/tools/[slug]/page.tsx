@@ -22,6 +22,7 @@ import {
   hostOf,
   modelAccess,
 } from '@/lib/format';
+import { shortPath } from '@/lib/shortlinks';
 import { SITE, absoluteUrl, socialMeta } from '@/lib/site';
 import type { Tool } from '@/lib/types';
 
@@ -79,6 +80,8 @@ export default async function ToolPage({ params }: { params: Promise<{ slug: str
   const steps = usageSteps(tool.usage);
   const related = relatedTools(tool, all, 4);
   const pageUrl = absoluteUrl(`/tools/${tool.slug}`);
+  // Share buttons hand out the short link (e.g. /zword), which redirects here.
+  const shareUrl = absoluteUrl(shortPath(tool.slug));
 
   const jsonLd = {
     '@context': 'https://schema.org',
@@ -229,7 +232,7 @@ export default async function ToolPage({ params }: { params: Promise<{ slug: str
             </ul>
           </section>
 
-          <ShareActions url={pageUrl} text={`${tool.name}: ${tool.summary}`} handle={SITE.xHandle} slug={tool.slug} />
+          <ShareActions url={shareUrl} text={`${tool.name}: ${tool.summary}`} handle={SITE.xHandle} slug={tool.slug} />
         </div>
 
         <aside className="tool-aside" aria-label="Facts">
