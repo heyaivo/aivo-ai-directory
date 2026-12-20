@@ -2424,6 +2424,44 @@ export const DEV: Tool[] = [
     verifiedVia: [SRC.github],
     sources: [ghUrl('sai2fast/zword')],
   }),
+  seed4({
+    slug: 'claude-for-open-source',
+    name: 'Claude for Open Source',
+    creator: 'Anthropic',
+    category: 'developer-tools',
+    tags: ['free offer', 'open source', 'claude ultra', 'claude code', 'anthropic'],
+    kind: 'web-app',
+    summary: 'Anthropic gives approved open-source maintainers and contributors 6 months of Claude Ultra free. You apply; not everyone qualifies.',
+    description:
+      'Claude for Open Source is Anthropic’s thank-you program for people who build and maintain open-source software. If your application is approved, you get Claude Ultra, normally $200 a month, free for six months from the day you activate it. To be considered you need at least one of: projects with 500+ dependent repositories or 100+ dependent packages; 200,000+ monthly package downloads; a listed committer or maintainer role on a recognised foundation or language project; 100+ merged pull requests to repositories you don’t own in the last 12 months; a repository with 20+ external contributors in that time; or an OpenSSF criticality score of 0.4 or more. Maintainers of projects the ecosystem quietly depends on can also apply on a discretionary track. You must also be 18 or older, live where Claude.ai is available, have a GitHub account at least two years old and have public open-source activity in the last 90 days.',
+    primary: link('website', 'Apply on claude.com', 'https://claude.com/contact-sales/claude-for-oss'),
+    links: [
+      link('docs', 'Program terms', 'https://www.anthropic.com/claude-for-oss-terms'),
+      link('pricing', 'Claude plans and prices', 'https://claude.com/pricing'),
+    ],
+    pricing: 'free',
+    pricingNote: 'Free for six months if approved; Claude Ultra normally costs $200 a month plus tax. Usage beyond the plan can still be charged at standard overage prices.',
+    signup: 'required',
+    signupNote: 'You apply by signing in with GitHub; Anthropic decides who is approved.',
+    openness: 'proprietary',
+    api: 'unknown',
+    apiNote: 'Ultra lists $200 a month in API credits on the pricing page; the program terms don’t say whether free subscriptions include them.',
+    usage: [
+      'Check that you meet at least one criterion and the general rules: 18 or older, a GitHub account at least two years old, public open-source activity in the last 90 days.',
+      'Open the program page on claude.com and fill in the form: sign in with GitHub, add your email, how you plan to use Claude and why you qualify (up to 500 words).',
+      'Anthropic only replies if you are approved. The email has an activation link: activate within 90 days or it expires.',
+      'The six months start the day you activate. If you already pay for Claude, that billing pauses and resumes afterwards unless you cancel.',
+    ],
+    limitations: [
+      'Not for everyone: only approved open-source maintainers and contributors get it, and meeting the criteria does not guarantee approval.',
+      'Capped at 10,000 approved recipients unless Anthropic raises it, and Anthropic can change or end the program at any time.',
+      'No reply does not mean a decision: Anthropic contacts only approved applicants and sets no review timeline.',
+      'Apply only through Anthropic’s own form: no other site can grant the subscription. It is personal and cannot be sold or transferred.',
+      'Anthropic may name recipients publicly, and inflated metrics or fake activity can get you disqualified.',
+    ],
+    verifiedVia: [SRC.docs],
+    sources: ['https://claude.com/contact-sales/claude-for-oss', 'https://www.anthropic.com/claude-for-oss-terms', 'https://claude.com/pricing'],
+  }),
 ];
 
 /* ────────────────────────── Productivity, research, creators ────────────────────────── */
