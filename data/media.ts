@@ -1,5 +1,5 @@
 import type { CategoryId, Tool } from '@/lib/types';
-import { CHECKED, CHECKED_2, SOURCES, SRC, ghUrl, hfMeta, hfUrl, link, seed, seed2, seed3, spaceUrl } from './helpers';
+import { CHECKED, CHECKED_2, CHECKED_5, SOURCES, SRC, ghUrl, hfMeta, hfUrl, link, seed, seed2, seed3, spaceUrl } from './helpers';
 
 const ZERO_GPU =
   'The demo runs free on Hugging Face ZeroGPU with a small daily GPU-time quota — signing in with a free Hugging Face account gives you more.';
@@ -852,29 +852,53 @@ export const VIDEO: Tool[] = [
     verifiedVia: [SRC.hfApi, SRC.github],
     sources: [hfUrl('Wan-AI/Wan2.2-TI2V-5B'), ghUrl('Wan-Video/Wan2.2')],
   }),
-  spaceModel({
-    slug: 'cogvideox-5b',
-    name: 'CogVideoX-5B',
-    creator: 'Z.ai (Zhipu)',
-    category: 'video-generation',
-    modelId: 'zai-org/CogVideoX-5b',
-    spaceId: 'zai-org/CogVideoX-5B-Space',
-    summary: 'Older (2024) open text-to-video model whose official demo still runs free.',
-    description:
-      'A 5.6B-parameter text-to-video model from Zhipu (now Z.ai). Not the newest, but the official demo Space was running when we checked.',
-    modelType: 'Text-to-video · 5.6B',
-    license: 'CogVideoX License (custom)',
-    commercialNote: 'Custom licence — check it before commercial use.',
-    likes: 711,
-    downloads: 7430,
-    params: '5.6B',
-    pipeline: 'text-to-video',
-    gated: false,
-    providers: [],
-    releasedAt: '2024-08-17',
-    extraLimits: ['Released in 2024 — newer models produce better video.'],
-    tags: ['video', 'demo'],
-  }),
+  // Re-checked on CHECKED_5: the official demo Space is paused, so this is no longer a demo entry.
+  {
+    ...seed({
+      slug: 'cogvideox-5b',
+      name: 'CogVideoX-5B',
+      creator: 'Z.ai (Zhipu)',
+      category: 'video-generation',
+      tags: ['video', 'local'],
+      kind: 'model',
+      summary: 'Older (2024) open text-to-video model. Free to download; its official online demo was paused when last checked.',
+      description:
+        'A 5.6B-parameter text-to-video model from Zhipu (now Z.ai), released in 2024. Its official demo Space on Hugging Face was paused by its owner when we checked on 21 December 2026, so to use it for free you download the weights and run it yourself. fal-ai also serves it as a paid API through Hugging Face.',
+      modelType: 'Text-to-video · 5.6B',
+      primary: link('model', 'View on Hugging Face', hfUrl('zai-org/CogVideoX-5b')),
+      links: [link('api', 'API via Hugging Face Inference Providers', 'https://huggingface.co/docs/inference-providers')],
+      pricing: 'free',
+      pricingNote: 'Free download; the hosted API is paid per generation. The official online demo was paused when checked.',
+      signup: 'none',
+      openness: 'open-weights',
+      license: 'CogVideoX License (custom)',
+      api: 'yes',
+      apiNote: 'Served by Hugging Face Inference Providers: fal-ai.',
+      usage: ['Download the weights and run it with ComfyUI or the Diffusers library (a recent NVIDIA GPU is recommended).'],
+      limitations: [
+        'The official demo Space was paused by its owner when checked (21 December 2026). It may come back later.',
+        'Custom licence — check it before commercial use.',
+        'Released in 2024 — newer models produce better video.',
+      ],
+      hf: {
+        ...hfMeta({
+          id: 'zai-org/CogVideoX-5b',
+          likes: 714,
+          downloads: 8911,
+          params: '5.6B',
+          pipeline: 'text-to-video',
+          gated: false,
+          providers: ['fal-ai'],
+        }),
+        checkedAt: CHECKED_5,
+      },
+      status: { state: 'issue', note: 'Official demo Space paused', checkedAt: CHECKED_5 },
+      releasedAt: '2024-08-17',
+      verifiedVia: [SRC.hfApi, SRC.hfSpaces],
+      sources: [hfUrl('zai-org/CogVideoX-5b'), spaceUrl('zai-org/CogVideoX-5B-Space')],
+    }),
+    verifiedAt: CHECKED_5,
+  },
   seed({
     slug: 'google-flow',
     name: 'Google Flow (Veo)',
