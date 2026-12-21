@@ -45,6 +45,7 @@ export const SHORT_ALIASES: Record<string, string> = {
   luma: 'luma-dream-machine',
   acemusic: 'ace-music-v1-flash',
   mscopilot: 'microsoft-copilot',
+  remotejobs: 'backdoor-ai',
 };
 
 /**

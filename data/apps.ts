@@ -2531,6 +2531,59 @@ export const PRODUCTIVITY: Tool[] = [
     verifiedVia: [SRC.search],
     sources: ['https://www.notion.com/product/ai'],
   }),
+  // ── Added 21 December 2026 ──
+  seed5({
+    slug: 'backdoor-ai',
+    name: 'Backdoor AI',
+    creator: 'Subjectivity Labs',
+    category: 'productivity',
+    tags: ['jobs', 'remote jobs', 'startups', 'cold email', 'career', 'gmail', 'whatsapp'],
+    kind: 'web-app',
+    summary: 'AI job-search helper: paste your LinkedIn to see remote startups hiring for your background and the founder to email. Outreach is paid.',
+    description:
+      'Backdoor AI finds startups that fit your background and writes to their founders for you. Paste your LinkedIn (or tap your role) for a free match search with no signup: fully remote startups hiring now, the founder to email at each and a first email draft. You can also chat with it on WhatsApp or iMessage for profile research and resume help. A paid pass adds daily matches, founder email lookup and drafts sent from your own Gmail (up to 10 new founders a day) with two follow-ups; every first email waits for your SEND. It is run by Subjectivity Labs Private Limited (New Delhi, India). Links shared as free-remote-jobs.deed.page and remotejobsrightnow.com open this same remote-startups page.',
+    primary: link('website', 'Find remote startups', 'https://backdoorai.app/remote-jobs'),
+    links: [
+      link('website', 'Backdoor home page', 'https://backdoorai.app'),
+      link('pricing', 'Pricing', 'https://backdoorai.app/pricing'),
+      link('docs', 'How it works', 'https://backdoorai.app/how-it-works'),
+      link('docs', 'Privacy policy', 'https://backdoorai.app/privacy'),
+    ],
+    pricing: 'freemium',
+    pricingNote:
+      'Free match search, chat, profile research and resume help. Outreach needs a one-time pass (nothing renews): 7 days $29, 30 days $59, 90 days $99 ($79 intro). India: ₹999, ₹1,999, ₹2,999.',
+    signup: 'optional',
+    signupNote: 'No account for the free match search; outreach needs a sign-in, a pass and your Gmail connected.',
+    openness: 'proprietary',
+    api: 'unknown',
+    apiNote: 'No API is mentioned on its pages.',
+    usage: [
+      'Open the remote startups page, answer a few questions and paste your LinkedIn (or tap your role).',
+      'Look through your matches, the founder to email at each and the free first draft.',
+      'To send emails, buy a pass and connect Gmail: each first email waits for your SEND.',
+    ],
+    limitations: [
+      'The free part is a sample: sending emails, daily matches and follow-ups need a paid pass.',
+      'The 90-day pass shows an intro price for 30 minutes on the price screen; after that the standard price applies.',
+      'Fees are non-refundable except under the written guarantee shown at checkout (per its terms).',
+      'No job or interview is guaranteed; it is not a recruiting agency (per its terms).',
+      'Sending needs your Gmail connected: it reads and temporarily stores the message data it needs to send and track replies (per its privacy policy).',
+      'AI writes the research and drafts and can make mistakes; you are responsible for every email you approve.',
+      'Chat runs on WhatsApp or iMessage, so it needs your phone number.',
+      'Its site uses Google Analytics and Meta ad tracking (per its privacy policy).',
+      'User numbers and reply rates on its pages are its own claims.',
+      'For adults only (18+).',
+    ],
+    verifiedVia: [SRC.docs],
+    sources: [
+      'https://backdoorai.app/remote-jobs',
+      'https://backdoorai.app/pricing',
+      'https://backdoorai.app/how-it-works',
+      'https://backdoorai.app/privacy',
+      'https://backdoorai.app/terms',
+      'https://free-remote-jobs.deed.page',
+    ],
+  }),
 ];
 
 export const RESEARCH: Tool[] = [
