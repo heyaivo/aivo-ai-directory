@@ -1,5 +1,5 @@
 import type { CategoryId, Tool } from '@/lib/types';
-import { CHECKED, CHECKED_2, CHECKED_5, SOURCES, SRC, ghUrl, hfMeta, hfUrl, link, seed, seed2, seed3, spaceUrl } from './helpers';
+import { CHECKED, CHECKED_2, CHECKED_5, SOURCES, SRC, ghUrl, hfMeta, hfUrl, link, seed, seed2, seed3, seed5, spaceUrl } from './helpers';
 
 const ZERO_GPU =
   'The demo runs free on Hugging Face ZeroGPU with a small daily GPU-time quota — signing in with a free Hugging Face account gives you more.';
@@ -763,6 +763,55 @@ export const IMAGE: Tool[] = [
     status: repoOk,
     verifiedVia: [SRC.github],
     sources: [ghUrl('Acly/krita-ai-diffusion'), 'https://docs.interstice.cloud'],
+  }),
+  // ── Added 21 December 2026 ──
+  seed5({
+    slug: 'siestart',
+    name: 'Siestart',
+    creator: 'Siestart',
+    category: 'image-generation',
+    tags: ['hosted', 'uncensored', 'no account', 'open models', 'anime', 'image'],
+    kind: 'web-app',
+    summary: 'Free “unrestricted” image generator with 89 open models, no sign-up and no credits. Images wait in a queue for idle GPUs.',
+    description:
+      'Siestart is a free text-to-image website. Its model list showed 89 models when checked (its other pages say about 80), from the Anima, Krea 2, MOSS-Image, Illustrious, Pony, SDXL and Z-Image families. There is no account, no credits and no paid tier: an image is made when one of its GPUs is idle, so you wait in a queue, and ads shown while you wait pay for it. Its “unrestricted” generator has no filter that refuses ordinary prompts, but every prompt and image is still checked, illegal content is blocked, and images rated adult stay hidden until you confirm you are 18 or older. Finished images are deleted from its servers once downloaded (half an hour at most) and kept only in your browser.',
+    primary: link('website', 'Open siestart.com', 'https://siestart.com'),
+    links: [
+      link('website', 'Unrestricted generator page', 'https://siestart.com/unrestricted-ai-image-generator'),
+      link('docs', 'Model list', 'https://siestart.com/models'),
+      link('docs', 'Content rules', 'https://siestart.com/rules'),
+      link('docs', 'How it works and privacy', 'https://siestart.com/about'),
+    ],
+    pricing: 'free',
+    pricingNote: 'Free: no account, no credits and no paid tier. Ads shown while you wait pay for the GPU time.',
+    signup: 'none',
+    signupNote: 'No account, email address or login.',
+    openness: 'proprietary',
+    api: 'unknown',
+    apiNote: 'No API is mentioned on its pages.',
+    usage: [
+      'Open siestart.com, write a prompt, pick a model (or Auto) and a format, then generate.',
+      'Keep the page open while your image waits in the queue.',
+      'Download the images you want to keep: they are saved only in this browser.',
+    ],
+    limitations: [
+      'Unrestricted: adult images are allowed and shown only after an 18+ confirmation. You are responsible for what you make and for following local laws.',
+      'Always blocked: sexual content involving minors or people who look like minors. Also forbidden: sexual, degrading or deceptive images of real people, and images made to harass or defraud. Repeated attempts lead to a temporary block.',
+      'Free images are made when a GPU is idle, so a wait can be seconds or much longer, and the page must stay open. The queue closes for a while when the hourly limit for everyone is reached or the GPUs are needed.',
+      'Text to image only: no image-to-image and no prompt generator.',
+      'Images live only in your browser (“My images”): clearing browsing data or using another device loses them.',
+      'Ads are shown while you wait; with an ad blocker on, it asks you to turn it off.',
+      'Its pages disagree on the limit: the About page says one image at a time per visitor; the unrestricted generator page says two can be in progress at once.',
+      'The queue keeps your prompt for a limited time, and a minimal abuse log (time, model, a scrambled network address, a prompt fingerprint) is also kept for a limited time, per its privacy section.',
+      'The site does not name who runs it; contact is by email only.',
+    ],
+    verifiedVia: [SRC.docs],
+    sources: [
+      'https://siestart.com/unrestricted-ai-image-generator',
+      'https://siestart.com/about',
+      'https://siestart.com/rules',
+      'https://siestart.com/models',
+    ],
   }),
 ];
 
