@@ -53,6 +53,9 @@ export const CHECKED_3 = '2026-12-19';
 /** Date the entries added on 20 December 2026 were checked. */
 export const CHECKED_4 = '2026-12-20';
 
+/** Date the entries added on 21 December 2026 were checked. */
+export const CHECKED_5 = '2026-12-21';
+
 /** seed() for entries added and checked on `date` (also stamps their Hugging Face and status checks). */
 function seedOn(date: string, t: SeedInput): Tool {
   const tool = seed({ ...t, addedAt: date });
@@ -77,6 +80,11 @@ export function seed3(t: SeedInput): Tool {
 /** seed() for entries added and checked on CHECKED_4. */
 export function seed4(t: SeedInput): Tool {
   return seedOn(CHECKED_4, t);
+}
+
+/** seed() for entries added and checked on CHECKED_5. */
+export function seed5(t: SeedInput): Tool {
+  return seedOn(CHECKED_5, t);
 }
 
 /** Limitation for sites we could only check through third-party listings. */

@@ -1,5 +1,5 @@
 import type { Tool } from '@/lib/types';
-import { CHECKED, CHECKED_2, SOURCES, SRC, THIRD_PARTY_ONLY, UNCENSORED_WARNING, ghUrl, link, orUrl, seed, seed2, seed4 } from './helpers';
+import { CHECKED, CHECKED_2, SOURCES, SRC, THIRD_PARTY_ONLY, UNCENSORED_WARNING, ghUrl, link, orUrl, seed, seed2, seed4, seed5 } from './helpers';
 
 /** Status for open-source projects whose repository we reached with git on the check date. */
 const repoOk = { state: 'ok' as const, note: 'Repository reachable', checkedAt: CHECKED };
@@ -2755,6 +2755,49 @@ export const CREATOR_APPS: Tool[] = [
     status: repoOk,
     verifiedVia: [SRC.github],
     sources: [ghUrl('T3-Venture-Labs-Limited/clipyyy')],
+  }),
+  seed5({
+    slug: 'neonclipping',
+    name: 'NeonClipping',
+    creator: 'Ajay K Meena',
+    category: 'creator-tools',
+    tags: ['video', 'shorts', 'reels', 'captions', 'streams', 'local', 'open source'],
+    kind: 'software',
+    summary: 'Free open-source app that turns long videos and streams into captioned vertical clips, on your own computer.',
+    description:
+      'NeonClipping turns long YouTube, Twitch or Kick videos, or your own MP4, into vertical 9:16 clips with burned-in captions and a title and hook for each. It finds moments from loudness jumps, raised voices, motion and what is said; a small local AI model (through Ollama) then scores them and writes the titles. Captions come in five styles and 52 languages, including Hinglish. It also has 11 layouts for streamers with a facecam, live clipping that cuts a clip when a stream’s chat spikes, and an editor for saved clips. It runs on your own computer as a local web page: no account, no subscription, nothing uploaded.',
+    primary: link('repo', 'Open on GitHub', ghUrl('iamajmeena/neonclipping')),
+    links: [link('docs', 'Guide (English, PDF)', `${ghUrl('iamajmeena/neonclipping')}/blob/main/docs/NeonClipping-Guide-English.pdf`)],
+    pricing: 'free',
+    pricingNote: 'Free and open source (AGPL-3.0). Donations are optional. An optional cloud AI provider may charge for its API.',
+    signup: 'none',
+    openness: 'open-source',
+    license: 'AGPL-3.0 (versions before 24 November 2026: MIT)',
+    api: 'no',
+    usage: [
+      'Windows: download NeonClipping-Setup.bat (linked at the top of its GitHub page) and double-click it. It installs Python and FFmpeg if they are missing and adds a Desktop shortcut.',
+      'Mac or Linux, with Python 3.10–3.13 and FFmpeg installed:',
+      '$ git clone https://github.com/iamajmeena/neonclipping',
+      '$ cd neonclipping',
+      '$ ./run.sh',
+      'Open http://127.0.0.1:8770, paste a video link (or upload an MP4) and press Make clips.',
+      'Optional, for AI titles, hooks and scores: install Ollama, then run:',
+      '$ ollama pull llama3.2:3b',
+    ],
+    limitations: [
+      'Without Ollama or a cloud AI key, clips are picked by sound and motion only, with no AI titles or scores.',
+      'An NVIDIA graphics card makes it much faster. Without one, videos that have no YouTube captions are transcribed slowly on the CPU.',
+      'Its speed figures (an 85-minute stream in 97 seconds) are the author’s own measurements on an RTX 2060.',
+      'It picks loud, energetic, quotable moments, not guaranteed viral ones. Review clips before posting.',
+      'Installed copies update themselves from GitHub after a short countdown, unless you turn automatic updates off.',
+      'Its Campaigns panel lists paid clipping programmes through the author’s referral links.',
+      'Optional cloud AI (Groq, OpenRouter, Gemini, OpenAI) sends transcript text to the provider you pick.',
+      'The author had not tried the Mac installer on a real Mac when checked.',
+      'Only clip videos you have the rights to use. YouTube sometimes blocks downloads with a “not a bot” check; uploading the MP4 always works.',
+    ],
+    status: repoOk,
+    verifiedVia: [SRC.github],
+    sources: [ghUrl('iamajmeena/neonclipping')],
   }),
   seed2({
     slug: 'riffsheet',
