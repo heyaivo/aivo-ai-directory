@@ -46,6 +46,7 @@ export const SHORT_ALIASES: Record<string, string> = {
   acemusic: 'ace-music-v1-flash',
   mscopilot: 'microsoft-copilot',
   remotejobs: 'backdoor-ai',
+  nolimitai: 'nolimitai-uncensored',
 };
 
 /**

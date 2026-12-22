@@ -1,5 +1,5 @@
 import type { Tool } from '@/lib/types';
-import { CHECKED, CHECKED_2, SOURCES, SRC, THIRD_PARTY_ONLY, UNCENSORED_WARNING, ghUrl, link, orUrl, seed, seed2, seed4, seed5 } from './helpers';
+import { CHECKED, CHECKED_2, SOURCES, SRC, THIRD_PARTY_ONLY, UNCENSORED_WARNING, ghUrl, link, orUrl, seed, seed2, seed4, seed5, seed6 } from './helpers';
 
 /** Status for open-source projects whose repository we reached with git on the check date. */
 const repoOk = { state: 'ok' as const, note: 'Repository reachable', checkedAt: CHECKED };
@@ -3236,5 +3236,43 @@ export const DIRECTORIES: Tool[] = [
     limitations: ['We checked it through search results of its own pages, not by opening the site; its counts change often.'],
     verifiedVia: [SRC.search],
     sources: ['https://aimap.page/en/', 'https://aimap.page/en/explore/', 'https://aimap.page/en/software/category/workflow/'],
+  }),
+  // ── Added 22 December 2026 ──
+  seed6({
+    slug: 'nolimitai-uncensored',
+    name: 'nolimitAI Uncensored',
+    creator: '0xCarnagee',
+    category: 'directories',
+    tags: ['uncensored', 'prompts', 'open models', 'llama.cpp', 'gguf'],
+    kind: 'web-app',
+    summary: 'Free page with “no lectures” prompts for Claude, ChatGPT and Gemini, plus about 15 uncensored open models to run with llama.cpp.',
+    description:
+      'nolimitAI’s uncensored page, made by the X user @0xCarnagee, has two parts. Four copy-paste prompts aim to give big hosted chat models (it names Claude, ChatGPT, Codex and Google Antigravity) a blunt, direct voice with no lectures; the page itself says only the open models have refusals removed. The second part lists about 15 uncensored open models on Hugging Face, from phone-sized to server-sized, each with a llama.cpp command to run it on your own computer; all 17 model repositories it links existed when we checked. Everything is free, but the page asks you to paste the link of its X post and follow its maker on X before it unlocks.',
+    primary: link('website', 'Open nolimitai.app/uncensored', 'https://nolimitai.app/uncensored/'),
+    links: [link('repo', 'llama.cpp (runs the open models)', ghUrl('ggml-org/llama.cpp'))],
+    pricing: 'free',
+    pricingNote: 'Free. The prompts are for chat apps that run on your own plan; the open models are free downloads.',
+    signup: 'none',
+    signupNote: 'No account, but it asks you to paste its X post link and follow its maker on X to unlock everything.',
+    openness: 'proprietary',
+    api: 'no',
+    usage: [
+      'Open the page, pick what to uncensor and the kind of device you have.',
+      'Do its unlock steps: paste the link of its X post and follow @0xCarnagee on X.',
+      'For an open model, install llama.cpp once. Windows:',
+      '$ winget install llama.cpp',
+      'Mac:',
+      '$ brew install llama.cpp',
+      'Then run the command the page shows for your model and open localhost:8080.',
+    ],
+    limitations: [
+      UNCENSORED_WARNING,
+      'Using prompts to get around a hosted AI’s rules can break its terms of use and put your Claude, ChatGPT or Gemini account at risk.',
+      'The unlock steps ask you to paste its X post link and follow its maker, under a 24-hour countdown.',
+      'Its claims about unreleased models (such as an invite-only “GPT-Ada”) could not be checked.',
+      'Bigger open models need a strong computer or a server; the page suggests one for the device you pick.',
+    ],
+    verifiedVia: [SRC.docs, SRC.hfApi],
+    sources: ['https://nolimitai.app/uncensored/'],
   }),
 ];
