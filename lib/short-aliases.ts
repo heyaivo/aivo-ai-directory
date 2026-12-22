@@ -47,6 +47,7 @@ export const SHORT_ALIASES: Record<string, string> = {
   mscopilot: 'microsoft-copilot',
   remotejobs: 'backdoor-ai',
   nolimitai: 'nolimitai-uncensored',
+  uncensoredprompts: 'nolimitai-uncensored',
 };
 
 /**

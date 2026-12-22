@@ -3247,7 +3247,7 @@ export const DIRECTORIES: Tool[] = [
     kind: 'web-app',
     summary: 'Free page with “no lectures” prompts for Claude, ChatGPT and Gemini, plus about 15 uncensored open models to run with llama.cpp.',
     description:
-      'nolimitAI’s uncensored page, made by the X user @0xCarnagee, has two parts. Four copy-paste prompts aim to give big hosted chat models (it names Claude, ChatGPT, Codex and Google Antigravity) a blunt, direct voice with no lectures; the page itself says only the open models have refusals removed. The second part lists about 15 uncensored open models on Hugging Face, from phone-sized to server-sized, each with a llama.cpp command to run it on your own computer; all 17 model repositories it links existed when we checked. Everything is free, but the page asks you to paste the link of its X post and follow its maker on X before it unlocks.',
+      'nolimitAI’s uncensored page, made by the X user @0xCarnagee, has two parts. Four copy-paste prompts aim to give big hosted chat models (it names Claude, ChatGPT, Codex and Google Antigravity) a blunt, direct voice with no lectures; the page itself says only the open models have refusals removed. The second part lists about 15 uncensored open models on Hugging Face, from phone-sized to server-sized, each with a llama.cpp command to run it on your own computer; all 17 model repositories it links existed when we checked. Everything is free, but the page asks you to paste the link of its X post and follow its maker on X before it unlocks. The link uncensored-ai-prompts.vercel.app, a follow page by the X user @jameswebX, also leads to this same page.',
     primary: link('website', 'Open nolimitai.app/uncensored', 'https://nolimitai.app/uncensored/'),
     links: [link('repo', 'llama.cpp (runs the open models)', ghUrl('ggml-org/llama.cpp'))],
     pricing: 'free',
@@ -3273,6 +3273,6 @@ export const DIRECTORIES: Tool[] = [
       'Bigger open models need a strong computer or a server; the page suggests one for the device you pick.',
     ],
     verifiedVia: [SRC.docs, SRC.hfApi],
-    sources: ['https://nolimitai.app/uncensored/'],
+    sources: ['https://nolimitai.app/uncensored/', 'https://uncensored-ai-prompts.vercel.app/'],
   }),
 ];
