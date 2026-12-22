@@ -1,0 +1,395 @@
+{
+  "slug": "001-rain-without-drag",
+  "format": "short",
+  "pillar": "weird-physics",
+  "topic": "What if rain fell with no air drag?",
+  "topic_keys": [
+    "rain",
+    "raindrop",
+    "air drag",
+    "air resistance",
+    "terminal velocity"
+  ],
+  "variable": {
+    "name": "AIR DRAG",
+    "from": "ON",
+    "to": "OFF"
+  },
+  "hook_promise": "A raindrop hits at about 440 mph (710 km/h) once air drag is removed",
+  "assumptions": [
+    "Drop starts from rest at a cloud base 2 km up; gravity is constant at 9.81 m/s^2.",
+    "Only the drag force is removed. The air is still there to breathe, and drops do not merge or break up.",
+    "Reference drop is a large 4 mm raindrop; its normal speed comes from the Atlas et al. fit to Gunn & Kinzer (1949) data."
+  ],
+  "beats": [
+    {
+      "id": "hook",
+      "text": "This raindrop is about to hit you at four hundred and forty miles an hour.",
+      "claims": [
+        "c_speed"
+      ]
+    },
+    {
+      "id": "switch",
+      "text": "And we only changed one thing. We switched off air drag.",
+      "claims": []
+    },
+    {
+      "id": "normal",
+      "text": "Normally, a big raindrop takes almost four minutes to reach you. Gravity pulls, the air pushes back, and it never gets past about twenty miles an hour.",
+      "claims": [
+        "c_terminal",
+        "c_time_drag"
+      ]
+    },
+    {
+      "id": "race",
+      "text": "Without drag, nothing pushes back. From two kilometers up, it lands in twenty seconds.",
+      "claims": [
+        "c_time_free"
+      ]
+    },
+    {
+      "id": "energy",
+      "text": "And it hits with around five hundred times the energy.",
+      "claims": [
+        "c_energy"
+      ]
+    },
+    {
+      "id": "drizzle",
+      "text": "Light drizzle won't save you either. With no drag, tiny drops and giant drops all land at the same speed.",
+      "claims": [
+        "c_same_speed"
+      ]
+    },
+    {
+      "id": "blade",
+      "text": "At speeds like this, rain slowly eats the metal off jet engine blades.",
+      "claims": [
+        "c_blades"
+      ]
+    },
+    {
+      "id": "injector",
+      "text": "And needle-free injectors push medicine through skin with jets moving at about half that speed.",
+      "claims": [
+        "c_injector"
+      ]
+    },
+    {
+      "id": "umbrella",
+      "text": "One raindrop isn't an injector, so it's hard to say exactly what it would do to you. But I wouldn't trust the umbrella.",
+      "claims": [
+        "c_uncertain"
+      ]
+    },
+    {
+      "id": "payoff",
+      "text": "So next time you're caught in the rain, thank the air. It's been catching every single drop.",
+      "claims": [
+        "c_terminal"
+      ],
+      "gap": 0.5
+    }
+  ],
+  "claims": {
+    "c_speed": {
+      "text": "v = sqrt(2gh) from 2 km is about 198 m/s = 443 mph = 713 km/h",
+      "kind": "calculated",
+      "calc": "v_free_mph",
+      "expect": [
+        440,
+        446
+      ]
+    },
+    "c_terminal": {
+      "text": "A 4 mm raindrop falls at roughly 8.7 m/s, about 20 mph",
+      "kind": "sourced",
+      "sources": [
+        "atlas-amt",
+        "nasa-fall-speed"
+      ],
+      "calc": "v_term_mph",
+      "expect": [
+        18.5,
+        21
+      ]
+    },
+    "c_time_drag": {
+      "text": "2 km at that speed takes a bit under 4 minutes",
+      "kind": "calculated",
+      "calc": "t_drag_min",
+      "expect": [
+        3.6,
+        4.0
+      ]
+    },
+    "c_time_free": {
+      "text": "Free fall from 2 km takes about 20 s",
+      "kind": "calculated",
+      "calc": "t_free_s",
+      "expect": [
+        19.5,
+        20.5
+      ]
+    },
+    "c_energy": {
+      "text": "Kinetic energy ratio is (198/8.7)^2, about 500",
+      "kind": "calculated",
+      "calc": "energy_ratio",
+      "expect": [
+        480,
+        530
+      ]
+    },
+    "c_same_speed": {
+      "text": "Free-fall speed does not depend on mass or size",
+      "kind": "calculated",
+      "calc": "speed_spread",
+      "expect": [
+        0,
+        0.0001
+      ]
+    },
+    "c_blades": {
+      "text": "Rain erodes Ti-6Al-4V turbofan blades; impingement of 200-400 m/s is expected for fan blades",
+      "kind": "sourced",
+      "sources": [
+        "soton-blades",
+        "soton-form"
+      ]
+    },
+    "c_injector": {
+      "text": "Liquid jets above roughly 100 m/s are used to pass drugs through skin",
+      "kind": "sourced",
+      "sources": [
+        "pnas-microjets"
+      ],
+      "calc": "injector_fraction",
+      "expect": [
+        0.45,
+        0.55
+      ]
+    },
+    "c_uncertain": {
+      "text": "A single free drop differs from an injector jet (geometry, duration, stand-off), so injury is not established",
+      "kind": "uncertain"
+    }
+  },
+  "pronounce": {},
+  "music": {
+    "seed": 1,
+    "bpm": 104,
+    "root": 50,
+    "mood": "curious"
+  },
+  "sfx": [
+    {
+      "fx": "wind",
+      "at": "hook",
+      "gain": 0.5,
+      "until": "switch"
+    },
+    {
+      "fx": "stop",
+      "at": "switch",
+      "gain": 0.9
+    },
+    {
+      "fx": "clunk",
+      "at": "switch:switched",
+      "offset": 0.2,
+      "gain": 1.2
+    },
+    {
+      "fx": "whoosh",
+      "at": "normal",
+      "offset": -0.2,
+      "gain": 0.6
+    },
+    {
+      "fx": "pop",
+      "at": "normal:gravity",
+      "gain": 0.6
+    },
+    {
+      "fx": "pop",
+      "at": "normal:pushes",
+      "gain": 0.6
+    },
+    {
+      "fx": "sparkle",
+      "at": "normal:twenty",
+      "gain": 0.4
+    },
+    {
+      "fx": "rise",
+      "at": "race",
+      "offset": 0.5,
+      "gain": 0.6,
+      "until": "race:twenty",
+      "until_offset": 0.1
+    },
+    {
+      "fx": "boom",
+      "at": "race:twenty",
+      "offset": 0.1,
+      "gain": 1.1
+    },
+    {
+      "fx": "splash",
+      "at": "race:twenty",
+      "offset": 0.12,
+      "gain": 0.8
+    },
+    {
+      "fx": "whoosh",
+      "at": "energy",
+      "offset": -0.2,
+      "gain": 0.5
+    },
+    {
+      "fx": "rattle",
+      "at": "energy:five",
+      "offset": -0.15,
+      "gain": 0.6
+    },
+    {
+      "fx": "boom",
+      "at": "energy:five",
+      "offset": 0.85,
+      "gain": 0.7
+    },
+    {
+      "fx": "rain",
+      "at": "drizzle",
+      "gain": 0.3,
+      "until": "drizzle:with"
+    },
+    {
+      "fx": "clunk",
+      "at": "drizzle:with",
+      "gain": 1.0
+    },
+    {
+      "fx": "splash",
+      "at": "drizzle:same",
+      "offset": 0.15,
+      "gain": 1.0
+    },
+    {
+      "fx": "boom",
+      "at": "drizzle:same",
+      "offset": 0.13,
+      "gain": 0.8
+    },
+    {
+      "fx": "whoosh",
+      "at": "blade",
+      "offset": -0.2,
+      "gain": 0.5
+    },
+    {
+      "fx": "turbine",
+      "at": "blade",
+      "gain": 0.35,
+      "until": "blade:eats"
+    },
+    {
+      "fx": "ting",
+      "at": "blade:eats",
+      "offset": 0.05,
+      "gain": 0.45
+    },
+    {
+      "fx": "ting",
+      "at": "blade:eats",
+      "offset": 0.5,
+      "gain": 0.4
+    },
+    {
+      "fx": "ting",
+      "at": "blade:eats",
+      "offset": 0.95,
+      "gain": 0.45
+    },
+    {
+      "fx": "ting",
+      "at": "blade:eats",
+      "offset": 1.4,
+      "gain": 0.4
+    },
+    {
+      "fx": "spray",
+      "at": "injector:push",
+      "gain": 0.8
+    },
+    {
+      "fx": "pop",
+      "at": "injector:jets",
+      "gain": 0.5
+    },
+    {
+      "fx": "pop",
+      "at": "injector:jets",
+      "offset": 0.5,
+      "gain": 0.6
+    },
+    {
+      "fx": "whoosh",
+      "at": "umbrella",
+      "offset": -0.2,
+      "gain": 0.5
+    },
+    {
+      "fx": "rain",
+      "at": "umbrella",
+      "gain": 0.6,
+      "until": "payoff:thank"
+    },
+    {
+      "fx": "pop",
+      "at": "umbrella:hard",
+      "gain": 0.5
+    },
+    {
+      "fx": "rip",
+      "at": "umbrella:wouldnt",
+      "offset": 0.1,
+      "gain": 0.9
+    },
+    {
+      "fx": "rip",
+      "at": "umbrella:wouldnt",
+      "offset": 0.55,
+      "gain": 0.9
+    },
+    {
+      "fx": "clunk",
+      "at": "payoff:thank",
+      "gain": 1.1
+    },
+    {
+      "fx": "sparkle",
+      "at": "payoff:thank",
+      "offset": 0.3,
+      "gain": 0.6
+    },
+    {
+      "fx": "drip",
+      "at": "payoff:catching",
+      "gain": 0.5
+    },
+    {
+      "fx": "drip",
+      "at": "payoff:every",
+      "gain": 0.5
+    },
+    {
+      "fx": "drip",
+      "at": "payoff:drop",
+      "gain": 0.5
+    }
+  ]
+}

@@ -1,0 +1,7 @@
+{
+  "name": "the-weird-variables",
+  "private": true,
+  "type": "module",
+  "description": "Frame renderer for The Weird Variables",
+  "dependencies": { "playwright": "^1.50.0" }
+}

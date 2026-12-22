@@ -1,0 +1,15 @@
+# sudo cp deploy/twv.service /etc/systemd/system/ && sudo systemctl enable --now twv
+[Unit]
+Description=The Weird Variables production scheduler
+After=network-online.target
+Wants=network-online.target
+
+[Service]
+User=twv
+WorkingDirectory=/opt/the-weird-variables
+ExecStart=/opt/the-weird-variables/.venv/bin/python -m twv daemon
+Restart=always
+RestartSec=30
+
+[Install]
+WantedBy=multi-user.target

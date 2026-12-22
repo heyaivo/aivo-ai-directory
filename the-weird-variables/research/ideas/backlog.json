@@ -1,0 +1,751 @@
+[
+ {
+  "id": "idea-001",
+  "title": "What if a bullet had no air drag?",
+  "pillar": "weird-physics",
+  "keys": [
+   "bullet",
+   "drag",
+   "ballistics"
+  ],
+  "status": "backlog",
+  "scores": {
+   "curiosity": 4,
+   "visual": 4,
+   "originality": 2,
+   "evergreen": 4,
+   "accuracy": 4,
+   "simplicity": 4,
+   "evidence": null,
+   "competition": null
+  }
+ },
+ {
+  "id": "idea-002",
+  "title": "What if friction switched off for five seconds?",
+  "pillar": "weird-physics",
+  "keys": [
+   "friction",
+   "slip"
+  ],
+  "status": "backlog",
+  "scores": {
+   "curiosity": 5,
+   "visual": 5,
+   "originality": 3,
+   "evergreen": 5,
+   "accuracy": 3,
+   "simplicity": 2,
+   "evidence": null,
+   "competition": null
+  }
+ },
+ {
+  "id": "idea-003",
+  "title": "What if sound moved at walking speed?",
+  "pillar": "weird-physics",
+  "keys": [
+   "sound",
+   "speed",
+   "slow"
+  ],
+  "status": "backlog",
+  "scores": {
+   "curiosity": 5,
+   "visual": 5,
+   "originality": 4,
+   "evergreen": 5,
+   "accuracy": 4,
+   "simplicity": 3,
+   "evidence": null,
+   "competition": null
+  }
+ },
+ {
+  "id": "idea-004",
+  "title": "What if water had no surface tension?",
+  "pillar": "weird-physics",
+  "keys": [
+   "water",
+   "surface tension"
+  ],
+  "status": "backlog",
+  "scores": {
+   "curiosity": 4,
+   "visual": 5,
+   "originality": 3,
+   "evergreen": 5,
+   "accuracy": 4,
+   "simplicity": 3,
+   "evidence": null,
+   "competition": null
+  }
+ },
+ {
+  "id": "idea-005",
+  "title": "What if light travelled at 60 mph?",
+  "pillar": "weird-physics",
+  "keys": [
+   "light",
+   "relativity",
+   "slow"
+  ],
+  "status": "backlog",
+  "scores": {
+   "curiosity": 5,
+   "visual": 5,
+   "originality": 3,
+   "evergreen": 5,
+   "accuracy": 3,
+   "simplicity": 2,
+   "evidence": null,
+   "competition": null
+  }
+ },
+ {
+  "id": "idea-006",
+  "title": "What if ice sank?",
+  "pillar": "weird-physics",
+  "keys": [
+   "ice",
+   "density",
+   "lake"
+  ],
+  "status": "backlog",
+  "scores": {
+   "curiosity": 5,
+   "visual": 4,
+   "originality": 2,
+   "evergreen": 5,
+   "accuracy": 5,
+   "simplicity": 4,
+   "evidence": null,
+   "competition": null
+  }
+ },
+ {
+  "id": "idea-007",
+  "title": "What if gravity doubled only in your house?",
+  "pillar": "weird-physics",
+  "keys": [
+   "gravity",
+   "house",
+   "double"
+  ],
+  "status": "backlog",
+  "scores": {
+   "curiosity": 4,
+   "visual": 5,
+   "originality": 4,
+   "evergreen": 4,
+   "accuracy": 4,
+   "simplicity": 3,
+   "evidence": null,
+   "competition": null
+  }
+ },
+ {
+  "id": "idea-008",
+  "title": "What if Earth's air were as thick as honey?",
+  "pillar": "weird-physics",
+  "keys": [
+   "viscosity",
+   "honey",
+   "atmosphere"
+  ],
+  "status": "backlog",
+  "scores": {
+   "curiosity": 4,
+   "visual": 5,
+   "originality": 4,
+   "evergreen": 4,
+   "accuracy": 3,
+   "simplicity": 3,
+   "evidence": null,
+   "competition": null
+  }
+ },
+ {
+  "id": "idea-009",
+  "title": "What if raindrops were the size of cars?",
+  "pillar": "weird-physics",
+  "keys": [
+   "giant raindrop",
+   "breakup"
+  ],
+  "status": "backlog",
+  "scores": {
+   "curiosity": 4,
+   "visual": 5,
+   "originality": 3,
+   "evergreen": 4,
+   "accuracy": 4,
+   "simplicity": 3,
+   "evidence": null,
+   "competition": null
+  }
+ },
+ {
+  "id": "idea-010",
+  "title": "What if every magnet got 1,000 times stronger?",
+  "pillar": "weird-physics",
+  "keys": [
+   "magnet",
+   "strong"
+  ],
+  "status": "backlog",
+  "scores": {
+   "curiosity": 4,
+   "visual": 4,
+   "originality": 3,
+   "evergreen": 4,
+   "accuracy": 3,
+   "simplicity": 2,
+   "evidence": null,
+   "competition": null
+  }
+ },
+ {
+  "id": "idea-011",
+  "title": "What if you fell through a tunnel full of air to Earth's core?",
+  "pillar": "weird-physics",
+  "keys": [
+   "tunnel",
+   "earth core",
+   "fall"
+  ],
+  "status": "backlog",
+  "scores": {
+   "curiosity": 4,
+   "visual": 4,
+   "originality": 1,
+   "evergreen": 5,
+   "accuracy": 4,
+   "simplicity": 3,
+   "evidence": null,
+   "competition": null
+  }
+ },
+ {
+  "id": "idea-012",
+  "title": "What if an ant were as big as a dog?",
+  "pillar": "animals-nature",
+  "keys": [
+   "ant",
+   "scaling",
+   "square-cube"
+  ],
+  "status": "backlog",
+  "scores": {
+   "curiosity": 5,
+   "visual": 5,
+   "originality": 2,
+   "evergreen": 5,
+   "accuracy": 5,
+   "simplicity": 4,
+   "evidence": null,
+   "competition": null
+  }
+ },
+ {
+  "id": "idea-013",
+  "title": "What if you could jump like a flea?",
+  "pillar": "animals-nature",
+  "keys": [
+   "flea",
+   "jump",
+   "acceleration"
+  ],
+  "status": "backlog",
+  "scores": {
+   "curiosity": 5,
+   "visual": 5,
+   "originality": 2,
+   "evergreen": 5,
+   "accuracy": 5,
+   "simplicity": 4,
+   "evidence": null,
+   "competition": null
+  }
+ },
+ {
+  "id": "idea-014",
+  "title": "What if geckos lost one molecular force?",
+  "pillar": "animals-nature",
+  "keys": [
+   "gecko",
+   "van der waals",
+   "wall"
+  ],
+  "status": "backlog",
+  "scores": {
+   "curiosity": 4,
+   "visual": 5,
+   "originality": 4,
+   "evergreen": 5,
+   "accuracy": 4,
+   "simplicity": 3,
+   "evidence": null,
+   "competition": null
+  }
+ },
+ {
+  "id": "idea-015",
+  "title": "What if your heart beat like a hummingbird's?",
+  "pillar": "animals-nature",
+  "keys": [
+   "hummingbird",
+   "heart rate"
+  ],
+  "status": "backlog",
+  "scores": {
+   "curiosity": 4,
+   "visual": 4,
+   "originality": 3,
+   "evergreen": 5,
+   "accuracy": 4,
+   "simplicity": 4,
+   "evidence": null,
+   "competition": null
+  }
+ },
+ {
+  "id": "idea-016",
+  "title": "What if you had a mantis shrimp's punch?",
+  "pillar": "animals-nature",
+  "keys": [
+   "mantis shrimp",
+   "punch",
+   "cavitation"
+  ],
+  "status": "backlog",
+  "scores": {
+   "curiosity": 5,
+   "visual": 5,
+   "originality": 2,
+   "evergreen": 5,
+   "accuracy": 4,
+   "simplicity": 3,
+   "evidence": null,
+   "competition": null
+  }
+ },
+ {
+  "id": "idea-017",
+  "title": "What if trees grew without wind?",
+  "pillar": "animals-nature",
+  "keys": [
+   "tree",
+   "wind",
+   "reaction wood"
+  ],
+  "status": "backlog",
+  "scores": {
+   "curiosity": 4,
+   "visual": 4,
+   "originality": 4,
+   "evergreen": 5,
+   "accuracy": 4,
+   "simplicity": 4,
+   "evidence": null,
+   "competition": null
+  }
+ },
+ {
+  "id": "idea-018",
+  "title": "What if a whale lived in fresh water?",
+  "pillar": "animals-nature",
+  "keys": [
+   "whale",
+   "fresh water",
+   "buoyancy"
+  ],
+  "status": "backlog",
+  "scores": {
+   "curiosity": 4,
+   "visual": 4,
+   "originality": 4,
+   "evergreen": 4,
+   "accuracy": 3,
+   "simplicity": 3,
+   "evidence": null,
+   "competition": null
+  }
+ },
+ {
+  "id": "idea-019",
+  "title": "What if you had an owl's silent feathers?",
+  "pillar": "animals-nature",
+  "keys": [
+   "owl",
+   "silent flight",
+   "feather"
+  ],
+  "status": "backlog",
+  "scores": {
+   "curiosity": 3,
+   "visual": 4,
+   "originality": 3,
+   "evergreen": 5,
+   "accuracy": 4,
+   "simplicity": 3,
+   "evidence": null,
+   "competition": null
+  }
+ },
+ {
+  "id": "idea-020",
+  "title": "What if spiders spun rope as thick as your thumb?",
+  "pillar": "animals-nature",
+  "keys": [
+   "spider silk",
+   "rope",
+   "strength"
+  ],
+  "status": "backlog",
+  "scores": {
+   "curiosity": 5,
+   "visual": 5,
+   "originality": 2,
+   "evergreen": 5,
+   "accuracy": 4,
+   "simplicity": 4,
+   "evidence": null,
+   "competition": null
+  }
+ },
+ {
+  "id": "idea-021",
+  "title": "What if a tardigrade were human sized?",
+  "pillar": "animals-nature",
+  "keys": [
+   "tardigrade",
+   "scale",
+   "survival"
+  ],
+  "status": "backlog",
+  "scores": {
+   "curiosity": 4,
+   "visual": 5,
+   "originality": 3,
+   "evergreen": 4,
+   "accuracy": 2,
+   "simplicity": 3,
+   "evidence": null,
+   "competition": null
+  }
+ },
+ {
+  "id": "idea-022",
+  "title": "What if you filled a balloon with mercury?",
+  "pillar": "everyday-objects",
+  "keys": [
+   "balloon",
+   "mercury",
+   "density"
+  ],
+  "status": "backlog",
+  "scores": {
+   "curiosity": 5,
+   "visual": 5,
+   "originality": 4,
+   "evergreen": 5,
+   "accuracy": 4,
+   "simplicity": 4,
+   "evidence": null,
+   "competition": null
+  }
+ },
+ {
+  "id": "idea-023",
+  "title": "What if a paper towel kept wicking forever?",
+  "pillar": "everyday-objects",
+  "keys": [
+   "paper towel",
+   "capillary"
+  ],
+  "status": "backlog",
+  "scores": {
+   "curiosity": 3,
+   "visual": 4,
+   "originality": 5,
+   "evergreen": 4,
+   "accuracy": 4,
+   "simplicity": 4,
+   "evidence": null,
+   "competition": null
+  }
+ },
+ {
+  "id": "idea-024",
+  "title": "What if your pillow were made of aerogel?",
+  "pillar": "everyday-objects",
+  "keys": [
+   "aerogel",
+   "pillow",
+   "insulation"
+  ],
+  "status": "backlog",
+  "scores": {
+   "curiosity": 4,
+   "visual": 4,
+   "originality": 4,
+   "evergreen": 4,
+   "accuracy": 3,
+   "simplicity": 4,
+   "evidence": null,
+   "competition": null
+  }
+ },
+ {
+  "id": "idea-025",
+  "title": "What if a microwave had no turntable?",
+  "pillar": "everyday-objects",
+  "keys": [
+   "microwave",
+   "standing wave",
+   "hot spot"
+  ],
+  "status": "backlog",
+  "scores": {
+   "curiosity": 4,
+   "visual": 4,
+   "originality": 3,
+   "evergreen": 5,
+   "accuracy": 5,
+   "simplicity": 4,
+   "evidence": null,
+   "competition": null
+  }
+ },
+ {
+  "id": "idea-026",
+  "title": "What if a soap bubble were frozen mid-pop?",
+  "pillar": "everyday-objects",
+  "keys": [
+   "soap bubble",
+   "freeze",
+   "pop"
+  ],
+  "status": "backlog",
+  "scores": {
+   "curiosity": 4,
+   "visual": 5,
+   "originality": 3,
+   "evergreen": 4,
+   "accuracy": 4,
+   "simplicity": 3,
+   "evidence": null,
+   "competition": null
+  }
+ },
+ {
+  "id": "idea-027",
+  "title": "What if you used a trampoline on the Moon?",
+  "pillar": "everyday-objects",
+  "keys": [
+   "trampoline",
+   "moon",
+   "jump"
+  ],
+  "status": "backlog",
+  "scores": {
+   "curiosity": 4,
+   "visual": 5,
+   "originality": 2,
+   "evergreen": 5,
+   "accuracy": 5,
+   "simplicity": 4,
+   "evidence": null,
+   "competition": null
+  }
+ },
+ {
+  "id": "idea-028",
+  "title": "What if a yo-yo string were a mile long?",
+  "pillar": "everyday-objects",
+  "keys": [
+   "yo-yo",
+   "string",
+   "rotation"
+  ],
+  "status": "backlog",
+  "scores": {
+   "curiosity": 4,
+   "visual": 5,
+   "originality": 5,
+   "evergreen": 4,
+   "accuracy": 4,
+   "simplicity": 3,
+   "evidence": null,
+   "competition": null
+  }
+ },
+ {
+  "id": "idea-029",
+  "title": "What if you stirred coffee at 10,000 rpm?",
+  "pillar": "everyday-objects",
+  "keys": [
+   "coffee",
+   "stir",
+   "vortex"
+  ],
+  "status": "backlog",
+  "scores": {
+   "curiosity": 4,
+   "visual": 5,
+   "originality": 4,
+   "evergreen": 4,
+   "accuracy": 4,
+   "simplicity": 3,
+   "evidence": null,
+   "competition": null
+  }
+ },
+ {
+  "id": "idea-030",
+  "title": "What if a bridge had no expansion gaps?",
+  "pillar": "engineering",
+  "keys": [
+   "bridge",
+   "thermal expansion"
+  ],
+  "status": "backlog",
+  "scores": {
+   "curiosity": 4,
+   "visual": 5,
+   "originality": 3,
+   "evergreen": 5,
+   "accuracy": 5,
+   "simplicity": 4,
+   "evidence": null,
+   "competition": null
+  }
+ },
+ {
+  "id": "idea-031",
+  "title": "What if train wheels were perfect cylinders?",
+  "pillar": "engineering",
+  "keys": [
+   "train wheel",
+   "conical",
+   "steering"
+  ],
+  "status": "backlog",
+  "scores": {
+   "curiosity": 4,
+   "visual": 5,
+   "originality": 3,
+   "evergreen": 5,
+   "accuracy": 5,
+   "simplicity": 4,
+   "evidence": null,
+   "competition": null
+  }
+ },
+ {
+  "id": "idea-032",
+  "title": "What if an elevator cable were 10 km long?",
+  "pillar": "engineering",
+  "keys": [
+   "elevator cable",
+   "weight",
+   "space"
+  ],
+  "status": "backlog",
+  "scores": {
+   "curiosity": 4,
+   "visual": 4,
+   "originality": 3,
+   "evergreen": 5,
+   "accuracy": 5,
+   "simplicity": 4,
+   "evidence": null,
+   "competition": null
+  }
+ },
+ {
+  "id": "idea-033",
+  "title": "What if a skyscraper couldn't sway?",
+  "pillar": "engineering",
+  "keys": [
+   "skyscraper",
+   "sway",
+   "damper"
+  ],
+  "status": "backlog",
+  "scores": {
+   "curiosity": 4,
+   "visual": 5,
+   "originality": 3,
+   "evergreen": 5,
+   "accuracy": 4,
+   "simplicity": 4,
+   "evidence": null,
+   "competition": null
+  }
+ },
+ {
+  "id": "idea-034",
+  "title": "What if gears had one tooth too many?",
+  "pillar": "engineering",
+  "keys": [
+   "gear",
+   "ratio",
+   "hunting tooth"
+  ],
+  "status": "backlog",
+  "scores": {
+   "curiosity": 3,
+   "visual": 5,
+   "originality": 4,
+   "evergreen": 5,
+   "accuracy": 5,
+   "simplicity": 4,
+   "evidence": null,
+   "competition": null
+  }
+ },
+ {
+  "id": "idea-035",
+  "title": "What if a helicopter lost its tail rotor's push?",
+  "pillar": "engineering",
+  "keys": [
+   "helicopter",
+   "tail rotor",
+   "torque"
+  ],
+  "status": "backlog",
+  "scores": {
+   "curiosity": 4,
+   "visual": 5,
+   "originality": 2,
+   "evergreen": 5,
+   "accuracy": 5,
+   "simplicity": 3,
+   "evidence": null,
+   "competition": null
+  }
+ },
+ {
+  "id": "idea-036",
+  "title": "What if a plane had square windows?",
+  "pillar": "engineering",
+  "keys": [
+   "airplane window",
+   "stress",
+   "comet"
+  ],
+  "status": "backlog",
+  "scores": {
+   "curiosity": 4,
+   "visual": 4,
+   "originality": 1,
+   "evergreen": 5,
+   "accuracy": 5,
+   "simplicity": 4,
+   "evidence": null,
+   "competition": null
+  }
+ }
+]

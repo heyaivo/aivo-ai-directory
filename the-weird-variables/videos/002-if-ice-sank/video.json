@@ -1,0 +1,246 @@
+{
+ "slug": "002-if-ice-sank",
+ "status": "draft",
+ "format": "long",
+ "pillar": "weird-physics",
+ "topic": "What if ice sank?",
+ "topic_keys": [
+  "ice sinks",
+  "density",
+  "lake",
+  "freezing"
+ ],
+ "variable": {
+  "name": "ICE FLOATS",
+  "from": "ON",
+  "to": "OFF"
+ },
+ "hook_promise": "Sinking ice removes a lake's insulating lid",
+ "assumptions": [
+  "90 days with air 10 C below freezing.",
+  "Floating case: ice grows only by conduction through itself, no snow, so about 1 m is an upper limit.",
+  "Sinking case: surface stays open water at 0 C and loses 20 W per m2 per degree (a windy-day value we chose).",
+  "Water already at the freezing point; no sunlight, inflow or groundwater heat."
+ ],
+ "beats": [
+  {
+   "id": "open",
+   "text": "Drop an ice cube in a glass, and it floats. You've seen it all your life. Now imagine it sinks.",
+   "claims": [],
+   "storyboard": "Glass close-up. Cube bobs, switch ICE FLOATS flips to OFF, cube drops and clinks."
+  },
+  {
+   "id": "stakes",
+   "text": "It sounds like a tiny change. But it would quietly take apart every frozen lake on Earth. So let's flip that one switch, and watch a single lake go through one winter.",
+   "claims": [
+    "c_top"
+   ],
+   "storyboard": "Pull back out of the glass into a lake cross-section with fish and Vari on the shore."
+  },
+  {
+   "id": "why1",
+   "text": "First, why does ice float at all? Most liquids shrink when they freeze. Their molecules pack closer together, and the solid sinks.",
+   "claims": [],
+   "storyboard": "Molecules of a generic liquid jostle, slow down and stack tightly. Solid block sinks."
+  },
+  {
+   "id": "why2",
+   "text": "Water does the opposite. Its molecules lock into an open, six-sided frame with empty space inside. So the same water takes up about nine percent more room as ice.",
+   "claims": [
+    "c_expand"
+   ],
+   "storyboard": "Water molecules snap into a hexagonal lattice. A ruler shows the volume growing by 9%."
+  },
+  {
+   "id": "four",
+   "text": "And there's a second trick. Water is heaviest at about four degrees Celsius, not at freezing. Colder than that, it starts to get lighter again.",
+   "claims": [
+    "c_four"
+   ],
+   "storyboard": "Density curve draws itself, dot rides over the peak at 4 degrees."
+  },
+  {
+   "id": "normal1",
+   "text": "Here's our lake in a normal world. Winter comes. The surface cools, gets heavier, and sinks, until the whole lake is near four degrees.",
+   "claims": [
+    "c_four"
+   ],
+   "storyboard": "Cooling parcels sink in blue plumes; thermometer column settles to 4."
+  },
+  {
+   "id": "normal2",
+   "text": "After that, the coldest water stays on top. It freezes there, and the ice becomes a lid.",
+   "claims": [
+    "c_top"
+   ],
+   "storyboard": "Lid forms, frost creeps across the surface, fish look up."
+  },
+  {
+   "id": "normal3",
+   "text": "That lid is a blanket. To freeze more water, heat has to crawl up through the ice, and the thicker it gets, the slower it goes. In our simple model, ninety days at ten below makes about one meter of ice. Below it, the fish are fine.",
+   "claims": [
+    "c_lid"
+   ],
+   "storyboard": "Heat arrows squeeze up through a thickening lid. Growth graph bends over. Counter stops at 1 m."
+  },
+  {
+   "id": "flip",
+   "text": "Now flip the switch. Ice sinks.",
+   "claims": [],
+   "storyboard": "Big switch moment. The lid tilts and falls."
+  },
+  {
+   "id": "sink1",
+   "text": "The first crystals form at the surface, and drop. The lid never forms. So the lake is left standing in the cold with no blanket.",
+   "claims": [
+    "c_uncertain"
+   ],
+   "storyboard": "Snow-globe view: ice flakes rain down to the lake bed. Vari pulls off a blanket."
+  },
+  {
+   "id": "sink2",
+   "text": "Open water keeps losing heat, all day and all night. Fresh ice keeps forming, and keeps falling. And the pile on the bottom keeps growing.",
+   "claims": [],
+   "storyboard": "Split graph: normal curve flattens, sinking line stays straight."
+  },
+  {
+   "id": "sink3",
+   "text": "Run the same ninety days, with a steady winter wind, and we get around five meters of ice. That's roughly five times as much, from exactly the same cold.",
+   "claims": [
+    "c_sink",
+    "c_ratio"
+   ],
+   "storyboard": "Two lakes side by side fill at true relative rates. 1 m vs 5 m."
+  },
+  {
+   "id": "fish",
+   "text": "For a lake five meters deep, that's the whole lake. Everything living at the bottom is buried first, and everything else is pushed up toward the cold.",
+   "claims": [
+    "c_sink"
+   ],
+   "storyboard": "Fish crowd into a shrinking band of water. Vari lowers a tiny ladder."
+  },
+  {
+   "id": "spring",
+   "text": "Then spring arrives, and there's a new problem. Sunlight warms the top, and warm water floats. So the melt starts at the surface, while the ice at the bottom sits under a layer of cold water.",
+   "claims": [
+    "c_spring"
+   ],
+   "storyboard": "Sun warms the top band. Bottom ice barely shrinks. Seasons dial turns."
+  },
+  {
+   "id": "deep",
+   "text": "In a deep lake, some of that ice could last through the summer, and next winter would add more on top. How far that would go depends on the depth, the sun, the wind, and the currents. So we can't give you one honest number.",
+   "claims": [
+    "c_uncertain"
+   ],
+   "storyboard": "Year counter ticks while ice layers stack like tree rings; question mark over the final layer."
+  },
+  {
+   "id": "ocean",
+   "text": "What about the ocean? Salt water already plays by different rules. It keeps getting denser as it cools, all the way to freezing. Its sea ice still floats, though. Take that away, and polar seas would lose their lid too.",
+   "claims": [
+    "c_salt"
+   ],
+   "storyboard": "Camera flies out to a polar sea; floating floes drop out of sight one by one."
+  },
+  {
+   "id": "limits",
+   "text": "This is a simple model, by the way. Real lakes have snow, sun, inflowing rivers, and wind that changes by the hour. The exact meters would move. The missing blanket wouldn't.",
+   "claims": [
+    "c_uncertain"
+   ],
+   "storyboard": "Vari adjusts model sliders; bars wobble but the gap between them stays."
+  },
+  {
+   "id": "end1",
+   "text": "So the next time you see a frozen lake, look at it differently. The ice isn't what's killing the lake. It's what's keeping it alive.",
+   "claims": [
+    "c_top"
+   ],
+   "storyboard": "Winter lake at dusk. Camera dips under the ice to fish in calm green water."
+  },
+  {
+   "id": "end2",
+   "text": "And all because water, almost alone among common liquids, takes up a little more room when it freezes. One small variable. A whole living world underneath it.",
+   "claims": [
+    "c_expand"
+   ],
+   "storyboard": "Ice cube in the glass again. Switch flips to ON. Cube bobs up."
+  }
+ ],
+ "claims": {
+  "c_top": {
+   "text": "Lakes freeze from the top; the ice insulates liquid water below",
+   "kind": "sourced",
+   "sources": [
+    "usgs-density",
+    "leeds"
+   ]
+  },
+  "c_expand": {
+   "text": "Water expands about 9% on freezing",
+   "kind": "sourced",
+   "sources": [
+    "psu"
+   ],
+   "calc": "expansion_pct",
+   "expect": [
+    8.5,
+    9.5
+   ]
+  },
+  "c_four": {
+   "text": "Fresh water is densest near 4 C",
+   "kind": "sourced",
+   "sources": [
+    "usgs-density"
+   ]
+  },
+  "c_lid": {
+   "text": "About 1 m of floating ice in the model winter",
+   "kind": "calculated",
+   "calc": "lid_m",
+   "expect": [
+    0.95,
+    1.15
+   ]
+  },
+  "c_sink": {
+   "text": "About 5 m of ice if the surface stays open",
+   "kind": "calculated",
+   "calc": "sink_m",
+   "expect": [
+    4.7,
+    5.4
+   ]
+  },
+  "c_ratio": {
+   "text": "Roughly five times as much",
+   "kind": "calculated",
+   "calc": "ratio",
+   "expect": [
+    4.4,
+    5.4
+   ]
+  },
+  "c_spring": {
+   "text": "Warm surface water floats on colder water, so bottom ice melts slowly",
+   "kind": "sourced",
+   "sources": [
+    "leeds"
+   ]
+  },
+  "c_salt": {
+   "text": "Sea water has no density maximum above freezing at normal salinity; sea ice floats",
+   "kind": "sourced",
+   "sources": [
+    "segar"
+   ]
+  },
+  "c_uncertain": {
+   "text": "Long-term outcome for deep lakes is not settled by this simple model",
+   "kind": "uncertain"
+  }
+ }
+}

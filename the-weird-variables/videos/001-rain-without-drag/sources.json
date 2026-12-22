@@ -1,0 +1,33 @@
+{
+  "_note": "access: 'opened' = page read in full on 2026-12-22. 'search-excerpt' = the site refuses automated readers, so only a quoted excerpt was seen: open the link in a browser, confirm the 'supports' line, then change access to 'opened'.",
+  "nasa-fall-speed": {
+    "title": "How fast do raindrops fall? NASA GPM",
+    "url": "https://gpm.nasa.gov/resources/faq/how-fast-do-raindrops-fall",
+    "supports": "Terminal speed rises with drop size to a maximum of about 10 m/s; 4,000 m takes at least about 400 s.",
+    "access": "opened"
+  },
+  "atlas-amt": {
+    "title": "Atmos. Meas. Tech. 11, 1377 (2018): raindrop fall speeds against Gunn & Kinzer (1949)",
+    "url": "https://amt.copernicus.org/articles/11/1377/2018/",
+    "supports": "Gunn & Kinzer (1949) lab speeds, and fits such as Atlas et al. (1973), are the reference for raindrop terminal velocity. The page does not print the formula used in calc.py.",
+    "access": "opened"
+  },
+  "soton-blades": {
+    "title": "Ma, Harvey, Wellman, Wood: Characterisation of rain erosion at ex-service turbofan blade leading edges, Wear 426-427 (2019)",
+    "url": "https://eprints.soton.ac.uk/432596",
+    "supports": "Ti-6Al-4V blades show rain erosion in service; water-hammer pressure drives early damage.",
+    "access": "search-excerpt"
+  },
+  "soton-form": {
+    "title": "Univ. of Southampton, form effects in fan blade erosion",
+    "url": "https://eprints.soton.ac.uk/433948/1/WEAR2019_0384.pdf",
+    "supports": "Impingement velocities of 200 to 400 m/s are expected for aeroengine fan blades.",
+    "access": "search-excerpt"
+  },
+  "pnas-microjets": {
+    "title": "Needle-free delivery of macromolecules across the skin by nanoliter-volume pulsed microjets, PNAS (2007)",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC1838589",
+    "supports": "High velocity (v > 100 m/s) of microjets allows their entry into the skin.",
+    "access": "opened"
+  }
+}

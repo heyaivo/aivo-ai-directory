@@ -1,0 +1,45 @@
+channel:
+  name: The Weird Variables
+  handle: "@theweirdvariables"
+  tagline: Change one thing. Watch reality react.
+
+render:
+  fps: 30
+  workers: 4            # parallel browser tabs; keep <= CPU cores
+  crf: 18
+
+voice:
+  provider: kokoro      # kokoro (local, free) | elevenlabs (paid, gated below)
+  voice: am_michael     # one consistent narrator for the whole channel
+  speed: 1.15
+  gap_s: 0.22           # default pause between beats
+
+audio:
+  music_db: -23         # music level relative to narration peak
+  sfx_db: -9
+  target_lufs: -14
+
+budget:
+  allow_paid_apis: false   # nothing paid is ever called while this is false
+
+creative:
+  # Who writes new scripts + scene code when the scheduler needs a new video.
+  # off | claude_cli  (claude_cli uses YOUR Claude plan/usage, so it is off by default)
+  provider: "off"
+  claude_max_turns: 80
+
+publishing:
+  authorized: false        # flip to true ONLY after you approved the first video
+  require_approval_per_video: true   # each public video also needs `twv approve <slug>`
+  category_id: "27"        # Education
+  made_for_kids: false
+  timezone: Asia/Dhaka
+  slots:                   # local time in `timezone`
+    - {day: tue, time: "21:00"}
+    - {day: thu, time: "21:00"}
+    - {day: sat, time: "21:00"}
+  max_uploads_per_day: 1
+
+scheduler:
+  poll_minutes: 15
+  weekly_report: {day: mon, time: "10:00"}

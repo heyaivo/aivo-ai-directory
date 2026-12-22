@@ -1,0 +1,27 @@
+{
+ "_note": "access 'search-excerpt' = checked through a search excerpt only. Open each page before production.",
+ "usgs-density": {
+  "title": "Water Density, USGS Water Science School",
+  "url": "https://www.usgs.gov/water-science-school/science/water-density",
+  "supports": "Densest near 4 C; lakes could freeze from the bottom up otherwise.",
+  "access": "search-excerpt"
+ },
+ "psu": {
+  "title": "Thermal Expansion and Density, Penn State EARTH 111",
+  "url": "https://courses.ems.psu.edu/earth111/node/842",
+  "supports": "Ice volume a little over 9% greater.",
+  "access": "search-excerpt"
+ },
+ "leeds": {
+  "title": "Properties of water, University of Leeds",
+  "url": "https://see.leeds.ac.uk/enviroweb/hydrosphere/2_properties_of_water/waterp3.php",
+  "supports": "Below 4 C cold water floats; frozen lakes keep liquid water at depth.",
+  "access": "search-excerpt"
+ },
+ "segar": {
+  "title": "Introduction to Ocean Sciences (Segar), 5.9 Ice Formation",
+  "url": "https://geo.libretexts.org/Courses/American_Meteorological_Society/Introduction_to_Ocean_Sciences_6e_(Segar)/05%3A_Water_and_Seawater/5.09%3A_Ice_Formation",
+  "supports": "Sea water freezing behaviour. Topic match only: confirm the salinity statement when opened.",
+  "access": "search-excerpt"
+ }
+}

@@ -1,0 +1,48 @@
+{
+  "title": "What If Rain Had No Air Drag?",
+  "title_options": [
+    {
+      "title": "What If Rain Had No Air Drag?",
+      "why": "Names the one changed variable, short enough to read whole in the Shorts feed, and matches the first line."
+    },
+    {
+      "title": "Rain at 443 MPH",
+      "why": "Shortest and strongest number, but unclear without the video."
+    },
+    {
+      "title": "The Air Is Saving You From Rain",
+      "why": "Good payoff line; gives away the ending."
+    },
+    {
+      "title": "We Switched Off Air Drag. Then It Rained.",
+      "why": "Story-like; 'we' could suggest a real experiment."
+    },
+    {
+      "title": "Why Rain Doesn't Hurt",
+      "why": "Search-friendly question; less visual."
+    }
+  ],
+  "recommended_reason": "Only option that states the thought experiment plainly without implying a real test.",
+  "description": "Switch off one thing, air drag, and an ordinary raindrop falling from 2 km lands at about 443 mph (713 km/h) with roughly 500 times its usual energy.\n\nThis is an animated thought experiment, not a filmed test. Assumptions: the drop starts at rest at 2 km, gravity stays constant, only drag is removed, and the reference drop is 4 mm wide.",
+  "tags": [
+    "what if",
+    "air resistance",
+    "terminal velocity",
+    "raindrop",
+    "physics",
+    "thought experiment"
+  ],
+  "hashtags": [
+    "#physics"
+  ],
+  "playlist": "Weird Physics",
+  "thumbnail": 1,
+  "thumbnail_concepts": [
+    "Vari staring up at an angry 443 mph raindrop",
+    "Shredded umbrella with the words 'just rain.'",
+    "Split: calm 20 mph drop next to an angry 443 mph drop"
+  ],
+  "pinned_comment": "Pick the next variable for us to switch off: friction, surface tension, or sound?",
+  "contains_synthetic_media": false,
+  "synthetic_reason": "Clearly unrealistic cartoon animation; no real person, place or event is depicted realistically."
+}

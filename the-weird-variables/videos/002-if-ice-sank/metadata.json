@@ -1,0 +1,45 @@
+{
+ "title": "What If Ice Sank?",
+ "title_options": [
+  {
+   "title": "What If Ice Sank?",
+   "why": "Four words, one variable, instantly pictured."
+  },
+  {
+   "title": "The One Thing Keeping Every Frozen Lake Alive",
+   "why": "Benefit of the payoff, but hides the thought experiment."
+  },
+  {
+   "title": "If Ice Sank, This Lake Would Be Gone",
+   "why": "Concrete stakes; slightly stronger than the model supports for deep lakes."
+  },
+  {
+   "title": "Why Ice Floating Is So Strange",
+   "why": "Search-friendly, less dramatic."
+  },
+  {
+   "title": "Water Breaks a Rule. Good.",
+   "why": "Curious, but vague."
+  }
+ ],
+ "recommended_reason": "Clearest promise and exactly what the video shows.",
+ "description": "Flip one switch, make ice sink, and follow a single lake through one winter.\n\nAnimated thought experiment using a simple heat-loss model. All assumptions are listed in the video.",
+ "tags": [
+  "what if",
+  "ice",
+  "why does ice float",
+  "lakes",
+  "physics"
+ ],
+ "hashtags": [],
+ "playlist": "Weird Physics",
+ "thumbnail": 1,
+ "thumbnail_concepts": [
+  "Ice cube lying at the bottom of a glass, Vari staring at it",
+  "Lake cross-section solid with ice, one fish in the last gap",
+  "Split: fish under a thin lid / fish squeezed from below"
+ ],
+ "pinned_comment": "Which one should we break next: water, light, or sound?",
+ "contains_synthetic_media": false,
+ "synthetic_reason": "Unrealistic cartoon animation."
+}
