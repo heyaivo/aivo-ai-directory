@@ -1,5 +1,5 @@
 import type { Tool } from '@/lib/types';
-import { CHECKED, CHECKED_2, SOURCES, SRC, THIRD_PARTY_ONLY, UNCENSORED_WARNING, ghUrl, link, orUrl, seed, seed2, seed4, seed5, seed6 } from './helpers';
+import { CHECKED, CHECKED_2, SOURCES, SRC, THIRD_PARTY_ONLY, UNCENSORED_WARNING, ghUrl, link, orUrl, seed, seed2, seed4, seed5, seed6, seed7 } from './helpers';
 
 /** Status for open-source projects whose repository we reached with git on the check date. */
 const repoOk = { state: 'ok' as const, note: 'Repository reachable', checkedAt: CHECKED };
@@ -2908,6 +2908,46 @@ export const CREATOR_APPS: Tool[] = [
     status: repoOk,
     verifiedVia: [SRC.github],
     sources: [ghUrl('agentnativeinc/v2')],
+  }),
+  // ── Added 24 December 2026 ──
+  seed7({
+    slug: 'playyy',
+    name: 'Playyy',
+    creator: 'Adastra Labs',
+    category: 'creator-tools',
+    tags: ['design', 'images', 'slides', 'websites', 'product photos', 'brand kit', 'mcp'],
+    kind: 'web-app',
+    summary: 'AI design agent that makes editable images, product photos, slides, docs and websites on one canvas. Free: 25 credits a day.',
+    description:
+      'Playyy is an AI design agent: describe what you need and it makes editable images, product photos, presentations, documents, websites and sheets on one canvas. It also has single-job tools such as background removal, object removal, upscaling, image expanding and batch photo editing, a brand kit that keeps every asset on brand, and deck export to PowerPoint or PDF. Its pricing lists GPT Image and Nano Banana image models. The free plan gives 25 credits a day (about 5 images at 1K medium quality) with no credit card; paid plans add monthly credits and a commercial licence. An MCP server lets assistants such as Claude, ChatGPT and Cursor make designs in your account. It is run by Adastra Labs Pte. Ltd.',
+    primary: link('website', 'Open playyy.ai', 'https://playyy.ai'),
+    links: [
+      link('pricing', 'Pricing', 'https://playyy.ai/pricing'),
+      link('docs', 'Use it from Claude, ChatGPT or Cursor (MCP)', 'https://playyy.ai/integrations'),
+      link('docs', 'Privacy policy', 'https://playyy.ai/legal/privacy'),
+    ],
+    pricing: 'freemium',
+    pricingNote:
+      'Free: 25 credits a day, images up to 2K, one task at a time, no commercial licence. Paid: Basic $18, Pro $48, Mega $98 a month (1,800 / 7,200 / 16,000 credits); yearly billing is cheaper.',
+    signup: 'required',
+    signupNote: 'A free account is needed; no credit card.',
+    openness: 'proprietary',
+    api: 'unknown',
+    apiNote: 'Its MCP server lets Claude, ChatGPT, Cursor and other assistants make designs in your account; we found no public API docs.',
+    usage: [
+      'Open playyy.ai, sign up for free and describe the image, deck or page you want.',
+      'Edit the result on the canvas, then export it (decks to PowerPoint or PDF).',
+    ],
+    limitations: [
+      'The free plan has no commercial licence: selling or advertising with your designs needs a paid plan.',
+      'Free credits are small (25 a day) and do not carry over to the next day.',
+      'It may use your prompts, uploads and results to train its AI models (per its privacy policy).',
+      'Fees are generally non-refundable; refund requests are reviewed case by case within 30 days (per its terms).',
+      'Bought credit packs expire 12 months after they are added.',
+      'Uses Google Analytics, Mixpanel, PostHog and ad trackers (per its privacy policy).',
+    ],
+    verifiedVia: [SRC.docs],
+    sources: ['https://playyy.ai', 'https://playyy.ai/pricing', 'https://playyy.ai/integrations', 'https://playyy.ai/legal/terms', 'https://playyy.ai/legal/privacy'],
   }),
 ];
 
