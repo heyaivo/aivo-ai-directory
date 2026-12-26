@@ -48,6 +48,7 @@ export const SHORT_ALIASES: Record<string, string> = {
   remotejobs: 'backdoor-ai',
   nolimitai: 'nolimitai-uncensored',
   uncensoredprompts: 'nolimitai-uncensored',
+  spotify: 'spotify-premium',
 };
 
 /**

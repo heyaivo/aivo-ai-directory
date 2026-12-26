@@ -10,6 +10,7 @@ import {
   Boxes,
   Database,
   Gamepad2,
+  Gift,
   Globe,
   GraduationCap,
   HeartPulse,
@@ -69,6 +70,7 @@ const CATEGORY_ICONS: Record<string, LucideIcon> = {
   Megaphone,
   Users,
   Shapes,
+  Gift,
 };
 
 /** Every icon name the admin can pick for a category. */

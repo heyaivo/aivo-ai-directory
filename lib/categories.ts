@@ -1,6 +1,6 @@
 import type { Category, CategoryId } from './types';
 
-/** The 13 categories the site starts with. Once a database is connected, admins edit them there. */
+/** The 14 categories the site starts with. Once a database is connected, admins edit them there. */
 export const DEFAULT_CATEGORIES: Category[] = [
   {
     id: 'uncensored-models',
@@ -120,6 +120,16 @@ export const DEFAULT_CATEGORIES: Category[] = [
       'Places to find even more AI tools: big AI directories, trending pages and curated lists on Hugging Face and GitHub.',
     icon: 'Globe',
     order: 13,
+    visible: true,
+  },
+  {
+    id: 'free-trials',
+    name: 'Free Trials & Offers',
+    short: 'Free trials',
+    description:
+      'Free trials and offers from popular apps — not AI tools. Who gets an offer depends on your country and account, so check the official page before you pay.',
+    icon: 'Gift',
+    order: 14,
     visible: true,
   },
 ];
