@@ -824,9 +824,13 @@ export const IMAGE: Tool[] = [
     summary: 'AI canvas for images, videos and moodboards with dozens of models; some allow 18+ content. Free plan: 500 credits a month.',
     description:
       'GoJelly is an AI canvas: you make images and videos with many models and keep the prompts, references and results together on boards, for moodboards, storyboards and campaign ideas, alone or with others in real time. Its app lists dozens of image, video, voice and chat models, including Seedream, Nano Banana, GPT Image, Seedance, Sora 2, Veo 3.1 and Kling, plus anime models such as Pony V6 and NoobAI XL. A board shared on GoJelly, “Uncensored models on GoJelly”, says adult (NSFW) images work with Seedream 4.0 to 5.0, Qwen Image 3.0, its own “Jelly” models, Pony V6, NoobAI XL and Z-Image, and NSFW video only with Seedance 2.0 Fast, 2.0 and 2.5, while GPT Image and Nano Banana refuse. GoJelly’s own terms do not mention adult content: they ban “objectionable content” and illegal use, and let it remove content or close accounts at any time. The free plan gives 500 credits a month; at default settings a Seedream 5.0 Pro image costs about 140 credits, and a Seedance 2.0 Fast video needs a paid plan and about 1,200 credits. GoJelly is run by Innovspring Limited, a Hong Kong company, and says it is not affiliated with Google’s Mixboard.',
-    primary: link('website', 'Open gojelly.ai', 'https://gojelly.ai'),
+    primary: link(
+      'website',
+      'Open the GoJelly board (18+)',
+      'https://gojelly.ai/inspiration/board/cmxk7elcw079atk011gm8n9ax?utm_source=x&utm_medium=soayeb&utm_content=post1',
+    ),
     links: [
-      link('docs', 'Board: Uncensored models on GoJelly (18+)', 'https://gojelly.ai/inspiration/board/cmxk7elcw079atk011gm8n9ax'),
+      link('website', 'GoJelly homepage', 'https://gojelly.ai'),
       link('pricing', 'Pricing', 'https://gojelly.ai/pricing'),
     ],
     pricing: 'freemium',
