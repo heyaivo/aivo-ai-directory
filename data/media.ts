@@ -1,5 +1,5 @@
 import type { CategoryId, Tool } from '@/lib/types';
-import { CHECKED, CHECKED_2, CHECKED_5, SOURCES, SRC, ghUrl, hfMeta, hfUrl, link, seed, seed2, seed3, seed5, spaceUrl } from './helpers';
+import { CHECKED, CHECKED_2, CHECKED_5, SOURCES, SRC, ghUrl, hfMeta, hfUrl, link, seed, seed2, seed3, seed5, seed9, spaceUrl } from './helpers';
 
 const ZERO_GPU =
   'The demo runs free on Hugging Face ZeroGPU with a small daily GPU-time quota — signing in with a free Hugging Face account gives you more.';
@@ -811,6 +811,58 @@ export const IMAGE: Tool[] = [
       'https://siestart.com/about',
       'https://siestart.com/rules',
       'https://siestart.com/models',
+    ],
+  }),
+  // ── Added 30 December 2026 ──
+  seed9({
+    slug: 'gojelly',
+    name: 'GoJelly',
+    creator: 'Innovspring Limited',
+    category: 'image-generation',
+    tags: ['canvas', 'moodboard', 'image', 'video', 'uncensored', 'nsfw', 'anime', 'storyboard'],
+    kind: 'web-app',
+    summary: 'AI canvas for images, videos and moodboards with dozens of models; some allow 18+ content. Free plan: 500 credits a month.',
+    description:
+      'GoJelly is an AI canvas: you make images and videos with many models and keep the prompts, references and results together on boards, for moodboards, storyboards and campaign ideas, alone or with others in real time. Its app lists dozens of image, video, voice and chat models, including Seedream, Nano Banana, GPT Image, Seedance, Sora 2, Veo 3.1 and Kling, plus anime models such as Pony V6 and NoobAI XL. A board shared on GoJelly, “Uncensored models on GoJelly”, says adult (NSFW) images work with Seedream 4.0 to 5.0, Qwen Image 3.0, its own “Jelly” models, Pony V6, NoobAI XL and Z-Image, and NSFW video only with Seedance 2.0 Fast, 2.0 and 2.5, while GPT Image and Nano Banana refuse. GoJelly’s own terms do not mention adult content: they ban “objectionable content” and illegal use, and let it remove content or close accounts at any time. The free plan gives 500 credits a month; at default settings a Seedream 5.0 Pro image costs about 140 credits, and a Seedance 2.0 Fast video needs a paid plan and about 1,200 credits. GoJelly is run by Innovspring Limited, a Hong Kong company, and says it is not affiliated with Google’s Mixboard.',
+    primary: link('website', 'Open gojelly.ai', 'https://gojelly.ai'),
+    links: [
+      link('docs', 'Board: Uncensored models on GoJelly (18+)', 'https://gojelly.ai/inspiration/board/cmxk7elcw079atk011gm8n9ax'),
+      link('pricing', 'Pricing', 'https://gojelly.ai/pricing'),
+    ],
+    pricing: 'freemium',
+    pricingNote:
+      'Free: 500 credits a month, 3 boards. Pro $14.99/month or $94.88/year: 5,000 credits, no watermark, Sora 2, Kling 2.6 and Veo 3.1. Ultimate $39.99/month or $299.99/year: 20,000 credits.',
+    signup: 'required',
+    signupNote: 'A free account is needed.',
+    openness: 'proprietary',
+    api: 'yes',
+    apiNote: 'The Ultimate plan lists API access; we found no public API docs.',
+    usage: [
+      'Sign up at gojelly.ai, start a board and pick a model in the generator.',
+      'Check the credit estimate the generator shows before you submit.',
+      'To reuse the shared board, open it and choose “Make a copy”.',
+    ],
+    limitations: [
+      'Adult content: a board shared on GoJelly says some models allow NSFW images and video. For adults only; you are responsible for what you make and for following local laws.',
+      'Its terms ban “objectionable content” without defining it, and it can remove content or close accounts at any time without notice.',
+      'The NSFW model list comes from a shared board, not from GoJelly’s official docs, and can change.',
+      'Free credits go fast: 500 a month is about 3 Seedream 5.0 Pro images at default settings.',
+      'Seedance 2.0 Fast video needs Pro or Ultimate and about 1,200 credits a video at default settings.',
+      'No refunds once a billing period has started and features were used, including for forgetting to cancel (per its refund policy).',
+      'Plans renew automatically; it emails a reminder 7 days before each renewal.',
+      'What you upload or make gives GoJelly a broad licence to use it, including to promote its service (per its terms).',
+    ],
+    verifiedVia: [SRC.docs],
+    sources: [
+      'https://gojelly.ai',
+      'https://gojelly.ai/pricing',
+      'https://gojelly.ai/models/seedream-5-pro',
+      'https://gojelly.ai/models/seedance-2-fast',
+      'https://gojelly.ai/inspiration/board/cmxk7elcw079atk011gm8n9ax',
+      'https://gojelly.ai/terms',
+      'https://gojelly.ai/refund',
+      'https://gojelly.ai/subscription-terms',
+      'https://gojelly.ai/about',
     ],
   }),
 ];
